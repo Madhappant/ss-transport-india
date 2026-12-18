@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { BevelBadge } from "./BevelBadge";
 import { NeswButton } from "./NeswButton";
 import { BRAND, buildWhatsAppUrl } from "@/data/brand";

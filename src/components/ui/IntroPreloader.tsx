@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { ChevronRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { BrandCrest } from "./BrandCrest";

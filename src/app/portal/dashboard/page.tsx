@@ -15,76 +15,39 @@ import {
 import { BrandCrest } from "@/components/ui/BrandCrest";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { BRAND } from "@/data/brand";
-
-interface ShipmentRow {
-  lrNumber: string;
-  isDemo: boolean;
-  origin: string;
-  destination: string;
-  vehicleType: string;
-  cargo: string;
-  status: string;
-  updatedAt: string;
-}
-
-interface QuoteRow {
-  id: string;
-  referenceCode: string;
-  companyName: string;
-  origin: string;
-  destination: string;
-  serviceType: string;
-  materialType: string;
-  status: string;
-  createdAt: string;
-}
+import { DEMO_SHIPMENTS } from "@/data/demo-shipments";
+import { readStoredQuotes, type StoredQuoteRecord } from "@/lib/quotes-store";
 
 export default function PortalDashboardPage() {
   const router = useRouter();
   const [tab, setTab] = useState<"shipments" | "quotes" | "docs">("shipments");
   const [search, setSearch] = useState("");
-  const [shipments, setShipments] = useState<ShipmentRow[]>([]);
-  const [quotes, setQuotes] = useState<QuoteRow[]>([]);
+  const [quotes, setQuotes] = useState<StoredQuoteRecord[]>([]);
   const [userEmail, setUserEmail] = useState("Shipper Preview");
 
   useEffect(() => {
     let active = true;
-
-    async function loadPortalData() {
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      setQuotes(readStoredQuotes());
       try {
-        const [shipRes, quoteRes] = await Promise.all([
-          fetch("/api/shipments"),
-          fetch("/api/quotes"),
-        ]);
-        const [shipData, quoteData] = await Promise.all([
-          shipRes.json(),
-          quoteRes.json(),
-        ]);
-        if (active) {
-          setShipments(shipData.shipments || []);
-          setQuotes(quoteData.quotes || []);
-          try {
-            const saved = window.localStorage.getItem("ss_dispatchpro_user");
-            if (saved) {
-              const parsed = JSON.parse(saved);
-              if (parsed?.identifier) setUserEmail(parsed.identifier);
-            }
-          } catch {
-            // ignore storage errors
-          }
+        const saved = window.localStorage.getItem("ss_dispatchpro_user");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed?.identifier) setUserEmail(parsed.identifier);
         }
       } catch {
-        // ignore fetch errors
+        // ignore storage errors
       }
-    }
+    }, 0);
 
-    loadPortalData();
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, []);
 
-  const filteredShipments = shipments.filter((s) =>
+  const filteredShipments = DEMO_SHIPMENTS.filter((s) =>
     `${s.lrNumber} ${s.origin} ${s.destination} ${s.vehicleType}`
       .toLowerCase()
       .includes(search.toLowerCase())
@@ -143,11 +106,11 @@ export default function PortalDashboardPage() {
               PREVIEW WORKSPACE
             </BevelBadge>
             <p className="text-sm text-[#D4D0CD]">
-              Sample LRs demonstrate the tracking interface; new quotes submitted via the{" "}
+              Sample LRs demonstrate the tracking interface; quotes submitted via the{" "}
               <Link href="/contact" className="text-white underline">
                 2-Step Quote Form
               </Link>{" "}
-              appear automatically in the Submitted Quotes tab.
+              are saved in your browser session and appear in the Submitted Quotes tab.
             </p>
           </div>
           <Link
@@ -238,14 +201,14 @@ export default function PortalDashboardPage() {
           </div>
         )}
 
-        {/* Tab 2: Live Submitted Quotes */}
+        {/* Tab 2: Submitted Quotes */}
         {tab === "quotes" && (
           <div className="bg-[#1A1A1A] border border-white/12 rounded-xl overflow-hidden">
             {quotes.length === 0 ? (
               <div className="p-10 text-center space-y-3">
                 <p className="font-display text-xl text-white">No freight quotes submitted yet.</p>
                 <p className="text-sm text-[#A19994]">
-                  Submit a test load request on the Contact page to see it logged here.
+                  Submit a load request on the Contact page to see it logged here.
                 </p>
                 <Link
                   href="/contact"

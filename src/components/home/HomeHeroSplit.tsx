@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { ShieldCheck, Star } from "lucide-react";
 import { BRAND } from "@/data/brand";

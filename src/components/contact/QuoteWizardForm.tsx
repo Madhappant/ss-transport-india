@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ArrowLeft, Loader2, MessageSquare } from "lucide-react";
 import { NeswButton } from "@/components/ui/NeswButton";
 import { BevelBadge } from "@/components/ui/BevelBadge";
+import { submitStaticQuote } from "@/lib/quotes-store";
 
 type ServiceType = "spot_ftl" | "container" | "open_lorry" | "contract";
 
@@ -78,40 +79,34 @@ export function QuoteWizardForm() {
     setErrorMsg(null);
 
     try {
-      const res = await fetch("/api/quotes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          companyName,
-          contactName,
-          phone,
-          email,
-          originCity,
-          originState,
-          destinationCity,
-          destinationState,
-          serviceType,
-          vehiclePreference,
-          weightTons: weightTons ? Number(weightTons) : undefined,
-          materialType,
-          loadingDate,
-          notes,
-          websiteTrap,
-        }),
+      const result = await submitStaticQuote({
+        companyName,
+        contactName,
+        phone,
+        email,
+        originCity,
+        originState,
+        destinationCity,
+        destinationState,
+        serviceType,
+        vehiclePreference,
+        weightTons: weightTons ? Number(weightTons) : undefined,
+        materialType,
+        loadingDate,
+        notes,
+        websiteTrap,
       });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setErrorMsg(data.error || "Unable to submit quote request. Please call +91 90873 34116.");
-        return;
-      }
 
       setSuccess({
-        referenceCode: data.referenceCode,
-        whatsappUrl: data.whatsappUrl,
+        referenceCode: result.referenceCode,
+        whatsappUrl: result.whatsappUrl,
       });
-    } catch {
-      setErrorMsg("Network error submitting quote. Please retry or message on WhatsApp.");
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit quote request. Please message on WhatsApp."
+      );
     } finally {
       setSubmitting(false);
     }

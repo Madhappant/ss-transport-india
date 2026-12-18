@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { MapPin, Clock, Truck } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { NeswButton } from "@/components/ui/NeswButton";

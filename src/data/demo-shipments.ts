@@ -1,6 +1,16 @@
-import { NextResponse } from "next/server";
+export interface DemoShipmentRow {
+  lrNumber: string;
+  isDemo: boolean;
+  origin: string;
+  destination: string;
+  vehicleType: string;
+  cargo: string;
+  status: string;
+  gstCompliant: boolean;
+  updatedAt: string;
+}
 
-const DEMO_SHIPMENTS = [
+export const DEMO_SHIPMENTS: DemoShipmentRow[] = [
   {
     lrNumber: "DEMO-LR-1072",
     isDemo: true,
@@ -35,11 +45,3 @@ const DEMO_SHIPMENTS = [
     updatedAt: "Sample Route Preview",
   },
 ];
-
-export async function GET() {
-  return NextResponse.json({
-    demoNotice:
-      "Sample preview LRs illustrating S S Transport dispatch workflow. Connect a live database to display customer-specific LRs.",
-    shipments: DEMO_SHIPMENTS,
-  });
-}

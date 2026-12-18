@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";

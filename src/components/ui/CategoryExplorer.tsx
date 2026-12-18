@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CORE_CATEGORIES } from "@/data/fleet-and-services";
