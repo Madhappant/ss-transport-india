@@ -1,0 +1,51 @@
+:root {
+  /* Layer 1: Primitive Palette */
+  --palette-signal-orange: #e44620;
+  --palette-signal-orange-dark: #c23514;
+  --palette-signal-orange-soft: rgba(228, 70, 32, 0.12);
+  --palette-obsidian: #000000;
+  --palette-carbon: #141414;
+  --palette-charcoal: #1a1a1a;
+  --palette-slate-deep: #1c2b2b;
+  --palette-midnight: #0f151c;
+  --palette-chalk: #f5f5f5;
+  --palette-white: #ffffff;
+  --palette-stone-600: #665f5b;
+  --palette-stone-400: #a19994;
+  --palette-border-light: #e2e2e2;
+  --palette-border-dark: rgba(255, 255, 255, 0.14);
+  --palette-success: #16a34a;
+  --palette-amber: #f59e0b;
+
+  /* Layer 2: Semantic Tokens */
+  --bg-dark: var(--palette-obsidian);
+  --bg-nav: var(--palette-carbon);
+  --bg-card-dark: var(--palette-charcoal);
+  --bg-slate: var(--palette-slate-deep);
+  --bg-footer: var(--palette-midnight);
+  --bg-light: var(--palette-chalk);
+  --bg-card: var(--palette-white);
+  --accent-primary: var(--palette-signal-orange);
+  --accent-hover: var(--palette-signal-orange-dark);
+  --accent-soft: var(--palette-signal-orange-soft);
+  --text-on-light: var(--palette-carbon);
+  --text-muted-on-light: var(--palette-stone-600);
+  --text-on-dark: var(--palette-white);
+  --text-muted-on-dark: var(--palette-stone-400);
+  --border-light: var(--palette-border-light);
+  --border-dark: var(--palette-border-dark);
+
+  /* Layer 3: Component & Fluid Typography Tokens */
+  --nav-max-width: 1200px;
+  --nav-scrolled-width: 820px;
+  --nav-radius: 10px;
+  --bevel-cut: 8px;
+
+  --text-hero-xl: clamp(2.5rem, 5vw, 5.75rem);
+  --text-h1: clamp(2.35rem, 4.4vw, 4.85rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 3.75rem);
+  --text-h3: clamp(1.375rem, 2.2vw, 2.25rem);
+  --text-h4: clamp(1.125rem, 1.5vw, 1.5rem);
+  --text-body: clamp(1rem, 1.05vw, 1.15rem);
+  --text-mono: clamp(0.6875rem, 0.8vw, 0.8125rem);
+}
