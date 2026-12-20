@@ -5,6 +5,7 @@ import { MapPin, Clock, Truck } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { NeswButton } from "@/components/ui/NeswButton";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { PanIndiaRouteMap } from "@/components/home/PanIndiaRouteMap";
 import { CORRIDOR_LANES } from "@/data/fleet-and-services";
 
 export const metadata: Metadata = {
@@ -19,11 +20,11 @@ export default function CorridorsPage() {
       {/* Hero (mirrors Registix /partnerships) */}
       <section className="relative bg-[#000000] text-white pt-32 pb-20 sm:pb-28 overflow-hidden">
         <Image
-          src="/images/studio/corridor-highway.jpg"
-          alt="Pan-India expressway container freight corridor"
+          src="/images/studio/ss-highway-corridor.jpg"
+          alt="SS Transport BharatBenz container truck on Pan-India expressway at dusk"
           fill
           priority
-          className="object-cover opacity-40"
+          className="object-cover object-right opacity-55"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-[#000000]" />
@@ -43,6 +44,9 @@ export default function CorridorsPage() {
           </p>
         </div>
       </section>
+
+      {/* Interactive Animated Pan-India Route Map */}
+      <PanIndiaRouteMap />
 
       {/* Blueprint Grid Corridor Cards */}
       <section className="py-20 sm:py-28 bg-blueprint-grid-light">

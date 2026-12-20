@@ -6,6 +6,7 @@ import { NeswButton } from "@/components/ui/NeswButton";
 import { AccordionList } from "@/components/ui/AccordionList";
 import { CategoryExplorer } from "@/components/ui/CategoryExplorer";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { LoadSpotlightSection } from "@/components/home/LoadSpotlightSection";
 import {
   VENDOR_PILLARS,
   CARGO_CONDITIONS,
@@ -57,10 +58,10 @@ export default function ServicesPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#0E0E10]">
               <Image
-                src="/images/studio/fleet-open-lorry.jpg"
-                alt="Heavy-duty open-body cargo lorry in dark studio lighting"
+                src="/images/studio/ss-flatbed-odc-studio.jpg"
+                alt="SS Transport BharatBenz flatbed trailer carrying industrial pressure vessel in dark studio"
                 fill
                 priority
                 className="object-cover"
@@ -156,6 +157,9 @@ export default function ServicesPage() {
 
       {/* 8-Category Explorer */}
       <CategoryExplorer heading="Fleet & Cargo Configurations" />
+
+      {/* Real ODC Load Proof */}
+      <LoadSpotlightSection />
 
       {/* Cargo Body Types Accordion */}
       <section className="py-20 sm:py-24 bg-[#141414] text-white">

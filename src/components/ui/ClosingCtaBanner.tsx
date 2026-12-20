@@ -21,15 +21,15 @@ export function ClosingCtaBanner({
 }: ClosingCtaBannerProps) {
   return (
     <section className="px-4 sm:px-6 lg:px-8 pb-10 bg-[#0F151C] pt-16">
-      <div className="max-w-[1360px] mx-auto relative rounded-2xl overflow-hidden bg-[#1C2B2B] border border-white/10 min-h-[380px] sm:min-h-[440px] flex items-center">
+      <div className="max-w-[1360px] mx-auto relative rounded-2xl overflow-hidden bg-[#151E22] border border-white/10 min-h-[390px] sm:min-h-[460px] flex items-center">
         <Image
-          src="/images/studio/corridor-highway.jpg"
-          alt="S S Transport heavy commercial truck moving on Indian expressway at dusk"
+          src="/images/studio/ss-highway-corridor.jpg"
+          alt="SS Transport BharatBenz container truck moving on Indian expressway at dusk"
           fill
-          className="object-cover object-center opacity-75"
+          className="object-cover object-right opacity-90"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F151C]/95 via-[#0F151C]/80 to-[#0F151C]/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0D11]/95 via-[#0A0D11]/75 to-transparent" />
 
         <div className="relative z-10 p-7 sm:p-12 lg:p-16 max-w-2xl">
           <BevelBadge variant="accent" className="mb-5">

@@ -1,21 +1,23 @@
 :root {
-  /* Layer 1: Primitive Palette */
-  --palette-signal-orange: #e44620;
-  --palette-signal-orange-dark: #c23514;
-  --palette-signal-orange-soft: rgba(228, 70, 32, 0.12);
-  --palette-obsidian: #000000;
-  --palette-carbon: #141414;
-  --palette-charcoal: #1a1a1a;
-  --palette-slate-deep: #1c2b2b;
-  --palette-midnight: #0f151c;
-  --palette-chalk: #f5f5f5;
+  /* Layer 1: Exact Logo.jpeg & Hero image.jpeg Derived Palette */
+  --palette-signal-orange: #f2541b;
+  --palette-signal-orange-dark: #c93c0d;
+  --palette-signal-orange-soft: rgba(242, 84, 27, 0.14);
+  --palette-amber-gold: #f5b727;
+  --palette-oxide-red: #8c2e20;
+  --palette-oxide-dark: #631e14;
+  --palette-obsidian: #050505;
+  --palette-carbon: #0e0e10;
+  --palette-charcoal: #17171a;
+  --palette-slate-deep: #151e22;
+  --palette-midnight: #0a0d11;
+  --palette-chalk: #f6f6f4;
   --palette-white: #ffffff;
-  --palette-stone-600: #665f5b;
-  --palette-stone-400: #a19994;
-  --palette-border-light: #e2e2e2;
-  --palette-border-dark: rgba(255, 255, 255, 0.14);
+  --palette-stone-600: #5c5551;
+  --palette-stone-400: #a59d97;
+  --palette-border-light: #e0dfdc;
+  --palette-border-dark: rgba(255, 255, 255, 0.13);
   --palette-success: #16a34a;
-  --palette-amber: #f59e0b;
 
   /* Layer 2: Semantic Tokens */
   --bg-dark: var(--palette-obsidian);
@@ -27,6 +29,8 @@
   --bg-card: var(--palette-white);
   --accent-primary: var(--palette-signal-orange);
   --accent-hover: var(--palette-signal-orange-dark);
+  --accent-gold: var(--palette-amber-gold);
+  --accent-oxide: var(--palette-oxide-red);
   --accent-soft: var(--palette-signal-orange-soft);
   --text-on-light: var(--palette-carbon);
   --text-muted-on-light: var(--palette-stone-600);
@@ -36,8 +40,8 @@
   --border-dark: var(--palette-border-dark);
 
   /* Layer 3: Component & Fluid Typography Tokens */
-  --nav-max-width: 1200px;
-  --nav-scrolled-width: 820px;
+  --nav-max-width: 1220px;
+  --nav-scrolled-width: 880px;
   --nav-radius: 10px;
   --bevel-cut: 8px;
 
@@ -46,6 +50,6 @@
   --text-h2: clamp(1.75rem, 3.2vw, 3.75rem);
   --text-h3: clamp(1.375rem, 2.2vw, 2.25rem);
   --text-h4: clamp(1.125rem, 1.5vw, 1.5rem);
-  --text-body: clamp(1rem, 1.05vw, 1.15rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
   --text-mono: clamp(0.6875rem, 0.8vw, 0.8125rem);
 }

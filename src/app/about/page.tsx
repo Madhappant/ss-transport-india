@@ -151,51 +151,75 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <figure className="bg-[#141414] text-white rounded-2xl overflow-hidden border border-[#141414]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/fleet/bharatbenz-container.jpg"
-                  alt="S S Transport BharatBenz white and red closed container truck"
+                  src="/images/fleet/hero-real-bharatbenz.jpg"
+                  alt="S S Transport official BharatBenz white cab and oxide-red container truck"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <figcaption className="p-6 space-y-1.5">
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#E44620]">
-                  CLOSED CONTAINER CLASS
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F5B727]">
+                  MASTER LIVERY • CONTAINER
                 </span>
                 <h3 className="font-display text-xl font-semibold">
                   BharatBenz Container Carrier
                 </h3>
                 <p className="text-sm text-[#C9C4C0]">
-                  Weather-sealed steel container unit built for moisture-sensitive cartons,
-                  appliances, and commercial factory-to-warehouse transfers.
+                  Signature oxide-red corrugated body with white bands &amp; weather-sealed
+                  highway security.
                 </p>
               </figcaption>
             </figure>
 
-            <figure className="bg-[#141414] text-white rounded-2xl overflow-hidden border border-[#141414]">
+            <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src="/images/loads/load1-flatbed-side.jpg"
+                  alt="S S Transport BharatBenz flatbed trailer TN 93 K 0011 carrying heavy pressure vessel"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
+              <figcaption className="p-6 space-y-1.5">
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F2541B]">
+                  ODC FLATBED • TN 93 K 0011
+                </span>
+                <h3 className="font-display text-xl font-semibold">
+                  BharatBenz Heavy Flatbed Rig
+                </h3>
+                <p className="text-sm text-[#C9C4C0]">
+                  Real project cargo dispatch transporting oversized steel pressure vessels
+                  and industrial duct frames.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
               <div className="relative aspect-[4/3] w-full">
                 <Image
                   src="/images/fleet/ashok-leyland-lorry.jpg"
                   alt="S S Transport orange Ashok Leyland heavy cargo lorry"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <figcaption className="p-6 space-y-1.5">
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#E44620]">
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F2541B]">
                   HEAVY OPEN-BODY CLASS
                 </span>
                 <h3 className="font-display text-xl font-semibold">
-                  Ashok Leyland Heavy Cargo Lorry
+                  Ashok Leyland Cargo Lorry
                 </h3>
                 <p className="text-sm text-[#C9C4C0]">
-                  High-payload Tamil Nadu commercial truck tailored for heavy industrial
-                  commodities, metals, silicon, and crane-loaded equipment.
+                  High-payload Tamil Nadu commercial truck supporting metals, silicon, and
+                  heavy industrial commodities.
                 </p>
               </figcaption>
             </figure>

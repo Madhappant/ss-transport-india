@@ -7,6 +7,8 @@
   --font-mono: var(--font-jetbrains-mono);
   --color-accent: var(--accent-primary);
   --color-accent-dark: var(--accent-hover);
+  --color-gold: var(--accent-gold);
+  --color-oxide: var(--accent-oxide);
   --color-obsidian: var(--bg-dark);
   --color-carbon: var(--bg-nav);
   --color-chalk: var(--bg-light);
@@ -36,7 +38,7 @@ body {
   line-height: 1.5;
   letter-spacing: -0.012em;
   overflow-x: hidden;
-  -webkit-tap-highlight-color: rgba(228, 70, 32, 0.16);
+  -webkit-tap-highlight-color: rgba(242, 84, 27, 0.16);
 }
 
 h1,
@@ -66,67 +68,62 @@ h4,
   );
 }
 
-.bevel-card {
-  clip-path: polygon(
-    14px 0,
-    100% 0,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0 100%,
-    0 14px
-  );
+/* Tactile subtle film-grain studio texture */
+.studio-grain {
+  position: relative;
+}
+.studio-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
 }
 
 /* Architectural dot-matrix and engineering graph-paper backdrops */
 .bg-dot-matrix-light {
   background-color: var(--bg-light);
-  background-image: radial-gradient(rgba(20, 20, 20, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(14, 14, 16, 0.12) 1px, transparent 1px);
   background-size: 20px 20px;
-}
-
-.bg-dot-matrix-dark {
-  background-color: var(--bg-nav);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 .bg-blueprint-grid-light {
   background-color: var(--bg-light);
   background-image:
-    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(14, 14, 16, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 14, 16, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-blueprint-grid-dark {
+  background-color: #080a0d;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 /* Marquee animations */
 @keyframes marquee-scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
-
 @keyframes marquee-scroll-right {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
 }
 
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-scroll-left 36s linear infinite;
+  animation: marquee-scroll-left 34s linear infinite;
 }
-
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-scroll-right 40s linear infinite;
+  animation: marquee-scroll-right 38s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee-left,
@@ -134,13 +131,42 @@ h4,
   animation-play-state: paused;
 }
 
-/* Registix Bottom-to-Top Pill Fill */
+/* Logo light-sweep shimmer for cinematic preloader */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-130%) skewX(-22deg); }
+  100% { transform: translateX(230%) skewX(-22deg); }
+}
+.logo-shimmer-bar {
+  animation: shimmer-sweep 1.35s cubic-bezier(0.625, 0.05, 0, 1) infinite;
+}
+
+/* Animated route dashed highway line */
+@keyframes route-dash-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+.route-arc-animated {
+  stroke-dasharray: 8 6;
+  animation: route-dash-flow 1.4s linear infinite;
+}
+
+/* Subtle live pulse ring */
+@keyframes radar-ping {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.hub-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-ping 2.2s ease-out infinite;
+}
+
+/* Bottom-to-Top Pill Fill */
 .pill-fill {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-
 .pill-fill::after {
   content: "";
   position: absolute;
@@ -148,17 +174,15 @@ h4,
   bottom: 0;
   width: 100%;
   height: 0;
-  background-color: var(--accent-primary);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-oxide));
   z-index: -1;
   transition: height 0.55s cubic-bezier(0.625, 0.05, 0, 1);
   transition-delay: var(--pill-delay, 0ms);
 }
-
 .hero-side:hover .pill-fill::after,
 .pill-fill:hover::after {
   height: calc(100% + 2px);
 }
-
 .hero-side:hover .pill-fill,
 .pill-fill:hover {
   color: #ffffff;
@@ -169,13 +193,13 @@ h4,
 @media (min-width: 1024px) {
   .hero-split-container .hero-side {
     flex: 1 1 0%;
-    transition: flex 0.4s ease;
+    transition: flex 0.42s cubic-bezier(0.625, 0.05, 0, 1);
   }
   .hero-split-container .hero-side:hover {
-    flex: 1.07 1 0%;
+    flex: 1.08 1 0%;
   }
   .hero-split-container:has(.hero-side:hover) .hero-side:not(:hover) {
-    flex: 0.93 1 0%;
+    flex: 0.92 1 0%;
   }
 }
 
@@ -187,13 +211,11 @@ h4,
     max-height 0.55s cubic-bezier(0.625, 0.05, 0, 1),
     opacity 0.45s ease;
 }
-
 .hero-side:hover .hero-subtitle-expand,
 .hero-side:focus-within .hero-subtitle-expand {
   max-height: 3.5em;
   opacity: 1;
 }
-
 @media (max-width: 1023px) {
   .hero-subtitle-expand {
     max-height: 4em;
@@ -201,20 +223,18 @@ h4,
   }
 }
 
-/* Registix Per-Character Stagger Shift on Buttons */
+/* Per-Character Stagger Shift on Buttons */
 .btn-chars-wrap {
   display: inline-flex;
   overflow: hidden;
   line-height: 1.25;
 }
-
 .btn-char-col {
   display: inline-block;
   position: relative;
   height: 1.25em;
   overflow: hidden;
 }
-
 .btn-char-track {
   display: flex;
   flex-direction: column;
@@ -222,13 +242,12 @@ h4,
   transition: transform 0.5s cubic-bezier(0.625, 0.05, 0, 1);
   transition-delay: var(--char-delay, 0ms);
 }
-
 .group:hover .btn-char-track,
 .group:focus-visible .btn-char-track {
   transform: translateY(-50%);
 }
 
-/* Registix Signature NESW 4-Dot Square Icon */
+/* Signature NESW 4-Dot Square Icon */
 .btn-icon-nesw {
   position: relative;
   width: 34px;
@@ -239,7 +258,6 @@ h4,
   justify-content: center;
   flex-shrink: 0;
 }
-
 .btn-icon-nesw__square {
   position: relative;
   width: 14px;
@@ -247,12 +265,10 @@ h4,
   transform: rotate(45deg);
   transition: transform 0.9s cubic-bezier(0.625, 0.05, 0, 1) 0.12s;
 }
-
 .group:hover .btn-icon-nesw__square {
   transform: rotate(0deg) scale(0.88);
   transition: transform 0.75s cubic-bezier(0.625, 0.05, 0, 1) 0s;
 }
-
 .btn-icon-nesw__dot {
   position: absolute;
   width: 3px;
@@ -261,28 +277,10 @@ h4,
   border-radius: 0.5px;
   transition: transform 0.25s cubic-bezier(0.625, 0.05, 0, 1);
 }
-
-.btn-icon-nesw__dot--n {
-  top: 0;
-  left: 0;
-  transform: rotate(45deg);
-}
-.btn-icon-nesw__dot--e {
-  top: 0;
-  right: 0;
-  transform: rotate(45deg);
-}
-.btn-icon-nesw__dot--s {
-  bottom: 0;
-  right: 0;
-  transform: rotate(45deg);
-}
-.btn-icon-nesw__dot--w {
-  bottom: 0;
-  left: 0;
-  transform: rotate(45deg);
-}
-
+.btn-icon-nesw__dot--n { top: 0; left: 0; transform: rotate(45deg); }
+.btn-icon-nesw__dot--e { top: 0; right: 0; transform: rotate(45deg); }
+.btn-icon-nesw__dot--s { bottom: 0; right: 0; transform: rotate(45deg); }
+.btn-icon-nesw__dot--w { bottom: 0; left: 0; transform: rotate(45deg); }
 .btn-icon-nesw__bar {
   display: block;
   width: 3px;
@@ -292,41 +290,19 @@ h4,
   transform: scaleX(1);
   transition: transform 0.75s cubic-bezier(0.625, 0.05, 0, 1) 0s;
 }
-
-.group:hover .btn-icon-nesw__dot--n {
-  transform: rotate(0deg);
-}
-.group:hover .btn-icon-nesw__dot--e {
-  transform: translate(-20%, 20%) rotate(135deg);
-}
-.group:hover .btn-icon-nesw__dot--s {
-  transform: rotate(-90deg);
-}
-.group:hover .btn-icon-nesw__dot--w {
-  transform: rotate(-45deg);
-}
-
-.group:hover .btn-icon-nesw__bar {
-  transform: scaleX(4.2);
-  transition-delay: 0.35s;
-}
+.group:hover .btn-icon-nesw__dot--n { transform: rotate(0deg); }
+.group:hover .btn-icon-nesw__dot--e { transform: translate(-20%, 20%) rotate(135deg); }
+.group:hover .btn-icon-nesw__dot--s { transform: rotate(-90deg); }
+.group:hover .btn-icon-nesw__dot--w { transform: rotate(-45deg); }
+.group:hover .btn-icon-nesw__bar { transform: scaleX(4.2); transition-delay: 0.35s; }
 
 /* Diagonal Arrow Square Hover */
-.btn-icon-arrow__square {
-  transition: transform 0.55s cubic-bezier(0.625, 0.05, 0, 1);
-}
-
+.btn-icon-arrow__square,
 .btn-icon-arrow__svg {
   transition: transform 0.55s cubic-bezier(0.625, 0.05, 0, 1);
 }
-
-.group:hover .btn-icon-arrow__square {
-  transform: scale(0.94);
-}
-
-.group:hover .btn-icon-arrow__svg {
-  transform: translate(2px, -2px);
-}
+.group:hover .btn-icon-arrow__square { transform: scale(0.94); }
+.group:hover .btn-icon-arrow__svg { transform: translate(2px, -2px); }
 
 /* Focus ring discipline */
 a:focus-visible,
@@ -340,8 +316,14 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
+  .animate-marquee-right,
+  .logo-shimmer-bar,
+  .route-arc-animated,
+  .hub-ping {
+    animation: none !important;
+  }
+  .animate-marquee-left,
   .animate-marquee-right {
-    animation: none;
     flex-wrap: wrap;
     width: 100%;
   }

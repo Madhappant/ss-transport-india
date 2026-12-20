@@ -1,9 +1,93 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, AnimatePresence } from "motion/react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  AnimatePresence,
+} from "motion/react";
 
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+export function ScrollProgressRail() {
+  const { scrollYProgress } = useScroll();
+  const smoothScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 inset-x-0 h-[3px] z-[60] origin-left bg-gradient-to-r from-[#F5B727] via-[#F2541B] to-[#8C2E20] pointer-events-none"
+      style={{ scaleX: smoothScale }}
+    />
+  );
+}
+
+interface AnimatedCounterProps {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+  formatIndian?: boolean;
+  className?: string;
+}
+
+export function AnimatedCounter({
+  target,
+  decimals = 0,
+  suffix = "",
+  formatIndian = true,
+  className = "",
+}: AnimatedCounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const prefersReduced = useReducedMotion();
+  const [val, setVal] = useState<number>(target);
+
+  useEffect(() => {
+    if (prefersReduced || !inView) return;
+    let rafId = 0;
+    const duration = 1200;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setVal(target * eased);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setVal(target);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [inView, target, prefersReduced]);
+
+  const formatted =
+    decimals > 0
+      ? val.toFixed(decimals)
+      : formatIndian
+        ? Math.round(val).toLocaleString("en-IN")
+        : String(Math.round(val));
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
 
 interface ScrambleTextProps {
   text: string;
@@ -60,7 +144,7 @@ export function ScrambleText({
     <span ref={ref} className={`inline-flex items-center gap-2 ${className}`}>
       {indicator && (
         <span
-          className="w-[7px] h-[7px] bg-[#E44620] inline-block shrink-0"
+          className="w-[7px] h-[7px] bg-[#F2541B] inline-block shrink-0"
           aria-hidden="true"
         />
       )}
@@ -145,7 +229,7 @@ export function RedWipeWordCycle({
           key={words[index]}
           initial={false}
           animate={{ opacity: 1 }}
-          className="text-[#E44620] inline-block"
+          className="text-[#F2541B] inline-block"
         >
           {words[index]}
         </motion.span>
@@ -153,7 +237,7 @@ export function RedWipeWordCycle({
       {!prefersReduced && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-1 inset-x-0 bg-[#E44620] pointer-events-none"
+          className="absolute inset-y-1 inset-x-0 bg-gradient-to-r from-[#F5B727] to-[#F2541B] pointer-events-none"
           style={{
             transformOrigin: phase === "uncover" ? "100% 50%" : "0% 50%",
             transform: phase === "cover" ? "scaleX(1)" : "scaleX(0)",
@@ -217,32 +301,71 @@ export function DottedSpotlightGrid({
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setCoords((prev) => ({ ...prev, active: false }))}
-      className={`relative bg-[#F5F5F5] overflow-hidden ${className}`}
+      className={`relative bg-[#F6F6F4] overflow-hidden ${className}`}
     >
-      {/* Base 20px matrix grid */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(20, 20, 20, 0.08) 1px, transparent 1px)",
+            "radial-gradient(rgba(14, 14, 16, 0.08) 1px, transparent 1px)",
           backgroundSize: "20px 20px",
         }}
       />
-      {/* Cursor spotlight matrix reveal */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none transition-opacity duration-300"
         style={{
           opacity: coords.active ? 1 : 0,
           backgroundImage:
-            "radial-gradient(rgba(228, 70, 32, 0.35) 1.25px, transparent 1.25px)",
+            "radial-gradient(rgba(242, 84, 27, 0.4) 1.25px, transparent 1.25px)",
           backgroundSize: "20px 20px",
-          maskImage: `radial-gradient(240px circle at ${coords.x}% ${coords.y}%, black 0%, transparent 100%)`,
-          WebkitMaskImage: `radial-gradient(240px circle at ${coords.x}% ${coords.y}%, black 0%, transparent 100%)`,
+          maskImage: `radial-gradient(250px circle at ${coords.x}% ${coords.y}%, black 0%, transparent 100%)`,
+          WebkitMaskImage: `radial-gradient(250px circle at ${coords.x}% ${coords.y}%, black 0%, transparent 100%)`,
         }}
       />
       <div className="relative z-10">{children}</div>
+    </div>
+  );
+}
+
+interface SpotlightBentoCardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function SpotlightBentoCard({
+  children,
+  className = "",
+}: SpotlightBentoCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+
+  return (
+    <div
+      ref={cardRef}
+      onPointerMove={(e) => {
+        const el = cardRef.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        setSpot({
+          x: ((e.clientX - r.left) / r.width) * 100,
+          y: ((e.clientY - r.top) / r.height) * 100,
+          active: true,
+        });
+      }}
+      onPointerLeave={() => setSpot((p) => ({ ...p, active: false }))}
+      className={`relative overflow-hidden rounded-xl bg-[#141417] border border-white/10 transition-colors hover:border-[#F2541B]/50 ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(245, 183, 39, 0.12), rgba(242, 84, 27, 0.06) 40%, transparent 75%)`,
+        }}
+      />
+      <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }

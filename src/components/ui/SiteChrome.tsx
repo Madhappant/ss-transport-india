@@ -17,7 +17,7 @@ import {
 import { BRAND, buildWhatsAppUrl } from "@/data/brand";
 import { BrandCrest } from "./BrandCrest";
 import { IntroPreloader } from "./IntroPreloader";
-import { ScrambleText } from "@/components/motion/RegistixMotion";
+import { ScrambleText, ScrollProgressRail } from "@/components/motion/RegistixMotion";
 
 const NAV_LINKS = [
   { label: "Services", href: "/services" },
@@ -53,6 +53,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <IntroPreloader />
+      <ScrollProgressRail />
 
       <a
         href="#main-content"
@@ -235,7 +236,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Architectural 4-Column Dark Footer with Character Scramble Tagline */}
-      <footer className="bg-[#0F151C] text-white border-t border-white/10 pt-14 pb-24 md:pb-14">
+      <footer className="bg-[#0A0D11] text-white border-t border-white/10 pt-16 pb-28">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             <div className="lg:col-span-4 space-y-4">

@@ -14,54 +14,54 @@ import {
 
 const FLEET_DECK_CARDS = [
   {
-    id: "bharatbenz-real",
-    label: "BHARATBENZ CONTAINER",
+    id: "hero-real-bharatbenz",
+    label: "OFFICIAL BHARATBENZ UNIT",
     badge: "VERIFIED FLEET • CLOSED CONTAINER",
-    title: "BharatBenz Closed Container Unit",
+    title: "BharatBenz Closed Container",
     caption:
-      "Weatherproof steel container operating Pan-India corridors from Veerakkalpudur, Mettur Dam.",
-    image: "/images/fleet/bharatbenz-container.jpg",
-    alt: "S S Transport white and red BharatBenz closed container truck",
+      "Signature white cab & oxide-red container with white bands operating Pan-India corridors from Mettur Dam.",
+    image: "/images/fleet/hero-real-bharatbenz.jpg",
+    alt: "Official S S Transport white cab and oxide-red BharatBenz container truck",
   },
   {
-    id: "ashok-leyland-real",
-    label: "ASHOK LEYLAND HEAVY LORRY",
-    badge: "VERIFIED FLEET • HEAVY CARGO",
-    title: "Ashok Leyland Indian Horse Open Lorry",
+    id: "load1-flatbed-real",
+    label: "FLATBED ODC • TN 93 K 0011",
+    badge: "REAL PROJECT LOAD",
+    title: "Heavy Pressure Vessel Flatbed",
     caption:
-      "TN93 commercial heavy cargo truck built for steel, silicon, industrial materials, and project freight.",
-    image: "/images/fleet/ashok-leyland-lorry.jpg",
-    alt: "S S Transport orange Ashok Leyland heavy cargo lorry",
+      "Actual BharatBenz multi-axle flatbed rig hauling industrial steel pressure vessel & hopper duct.",
+    image: "/images/loads/load1-flatbed-side.jpg",
+    alt: "S S Transport BharatBenz flatbed trailer carrying heavy steel pressure vessel",
+  },
+  {
+    id: "master-studio-container",
+    label: "SS TRANSPORT CONTAINER",
+    badge: "WEATHERPROOF • 20FT / 32FT",
+    title: "Oxide-Red Steel Container",
+    caption:
+      "Tamper-evident rear lockable steel enclosures suited for FMCG, appliances, and palletized loads.",
+    image: "/images/studio/ss-container-side-studio.jpg",
+    alt: "SS Transport BharatBenz oxide-red container truck studio profile",
+  },
+  {
+    id: "studio-flatbed-odc",
+    label: "HEAVY INDUSTRIAL DECK",
+    badge: "CRANE & RATCHET LASHED",
+    title: "Multi-Axle Flatbed Trailer",
+    caption:
+      "Engineered for boiler tanks, reactors, steel coils, and oversized machinery across India.",
+    image: "/images/studio/ss-flatbed-odc-studio.jpg",
+    alt: "SS Transport BharatBenz flatbed trailer studio render with pressure vessel",
   },
   {
     id: "highway-corridor",
     label: "PAN-INDIA EXPRESS CORRIDORS",
     badge: "ALL OVER INDIA NETWORK",
-    title: "Direct Highway Dispatch Execution",
+    title: "Direct Highway Dispatch",
     caption:
       "Point-to-point FTL routing connecting Tamil Nadu factories to Chennai, Bengaluru, Mumbai, Pune, and Delhi NCR.",
-    image: "/images/studio/corridor-highway.jpg",
-    alt: "Container truck moving along expressway corridor at dusk",
-  },
-  {
-    id: "studio-container",
-    label: "20FT / 32FT CLOSED CONTAINERS",
-    badge: "SEALED MONSOON PROTECTION",
-    title: "Multi-Axle Container Fleet",
-    caption:
-      "Tamper-evident rear lockable steel enclosures suited for FMCG, appliances, and palletized loads.",
-    image: "/images/studio/fleet-container.jpg",
-    alt: "Commercial multi-axle container freight truck",
-  },
-  {
-    id: "studio-open",
-    label: "TARPAULIN & CRANE LOADS",
-    badge: "HEAVY INDUSTRIAL DECK",
-    title: "Tarpaulin-Secured Open Trucks",
-    caption:
-      "Crane-compatible decks with heavy ratchet strapping for metals, machinery, and construction inputs.",
-    image: "/images/studio/fleet-open-lorry.jpg",
-    alt: "Heavy open-body lorry with tarpaulin-covered industrial freight",
+    image: "/images/studio/ss-highway-corridor.jpg",
+    alt: "SS Transport container truck moving along expressway corridor at dusk",
   },
 ];
 

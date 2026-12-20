@@ -46,10 +46,10 @@ export default function ShippersPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#141414]/15 bg-white shadow-xl">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#141414]/15 bg-[#F6F6F4] shadow-xl">
               <Image
-                src="/images/studio/hero-light-cargo.jpg"
-                alt="Export pallets and steel industrial freight prepared for dispatch"
+                src="/images/studio/ss-hero-light-cargo.jpg"
+                alt="Industrial steel flanged components, crates, and pallets secured with amber and orange straps"
                 fill
                 priority
                 className="object-cover"
