@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { CORE_CATEGORIES } from "@/data/fleet-and-services";
 import { BevelBadge } from "./BevelBadge";
 import { NeswButton } from "./NeswButton";
@@ -30,14 +30,14 @@ export function CategoryExplorer({
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-dot-matrix-light border-y border-[#141414]/10">
+    <section className="py-20 sm:py-28 bg-dot-matrix-light border-y border-[#0E0E10]/10">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <BevelBadge variant="outline-light" className="mb-4">
               <ScrambleText text="CORE CATEGORIES WE MOVE" indicator />
             </BevelBadge>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#141414] max-w-2xl">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#0E0E10] max-w-2xl">
               <LineReveal>{heading}</LineReveal>
             </h2>
           </div>
@@ -45,9 +45,9 @@ export function CategoryExplorer({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Category Accordion Selector (expands active summary inline like Registix!) */}
+          {/* Left Category Accordion Selector */}
           <div
-            className="lg:col-span-5 flex flex-col divide-y divide-[#141414]/12 border border-[#141414]/12 bg-white rounded-lg overflow-hidden shadow-xs"
+            className="lg:col-span-5 flex flex-col divide-y divide-[#0E0E10]/12 border border-[#0E0E10]/12 bg-white rounded-lg overflow-hidden shadow-xs"
             role="tablist"
             aria-label="Fleet and cargo categories"
           >
@@ -57,7 +57,7 @@ export function CategoryExplorer({
                 <div
                   key={cat.id}
                   className={`transition-colors ${
-                    isActive ? "bg-[#141414] text-white" : "bg-white text-[#141414]"
+                    isActive ? "bg-[#0E0E10] text-white" : "bg-white text-[#0E0E10]"
                   }`}
                 >
                   <button
@@ -66,13 +66,13 @@ export function CategoryExplorer({
                     aria-selected={isActive}
                     onClick={() => setSelectedIdx(idx)}
                     className={`w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer min-h-[56px] ${
-                      isActive ? "" : "hover:bg-[#141414]/5"
+                      isActive ? "" : "hover:bg-[#0E0E10]/5"
                     }`}
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
                       <span
                         className={`font-mono-tech text-xs ${
-                          isActive ? "text-[#E44620]" : "text-[#665F5B]"
+                          isActive ? "text-[#F2541B]" : "text-[#5C5551]"
                         }`}
                       >
                         0{idx + 1}
@@ -83,7 +83,7 @@ export function CategoryExplorer({
                     </span>
                     <span
                       className={`w-6 h-6 rounded-[3px] flex items-center justify-center shrink-0 ${
-                        isActive ? "bg-[#E44620] text-white" : "text-[#665F5B]"
+                        isActive ? "bg-[#F2541B] text-white" : "text-[#5C5551]"
                       }`}
                       aria-hidden="true"
                     >
@@ -91,7 +91,6 @@ export function CategoryExplorer({
                     </span>
                   </button>
 
-                  {/* Expanding Short Description Inside Active Tab */}
                   <div
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                       isActive ? "grid-rows-[1fr] opacity-100 pb-4 px-5" : "grid-rows-[0fr] opacity-0 px-5"
@@ -108,36 +107,49 @@ export function CategoryExplorer({
             })}
           </div>
 
-          {/* Right Framed Stage with 4 Red Corner Squares & Vertical Slide-Up Media Transition */}
-          <div className="lg:col-span-7 relative bg-[#141414] text-white rounded-xl border border-[#141414]/25 shadow-2xl p-2 sm:p-3">
-            {/* Signature 4 Red Corner Squares */}
-            <span className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-[#E44620] z-20" aria-hidden="true" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#E44620] z-20" aria-hidden="true" />
-            <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-[#E44620] z-20" aria-hidden="true" />
-            <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#E44620] z-20" aria-hidden="true" />
+          {/* Right Framed Stage with 4 Signal-Orange Corners & Pre-Mounted Eager Image Stack */}
+          <div className="lg:col-span-7 relative bg-[#0E0E10] text-white rounded-xl border border-[#0E0E10]/25 shadow-2xl p-2 sm:p-3">
+            <span className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-[#F2541B] z-20" aria-hidden="true" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#F2541B] z-20" aria-hidden="true" />
+            <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-[#F2541B] z-20" aria-hidden="true" />
+            <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#F2541B] z-20" aria-hidden="true" />
 
-            <div className="relative aspect-[16/10] w-full bg-[#0A0A0A] rounded-lg overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active.id}
-                  initial={prefersReduced ? false : { y: "18%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={prefersReduced ? undefined : { y: "-12%", opacity: 0 }}
-                  transition={{ duration: 0.42, ease: [0.625, 0.05, 0, 1] }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={active.image}
-                    alt={active.imageAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                  />
-                </motion.div>
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/30 pointer-events-none" />
+            <div className="relative aspect-[16/10] w-full bg-[#0A0A0C] rounded-lg overflow-hidden">
+              {CORE_CATEGORIES.map((cat, idx) => {
+                const isActive = idx === selectedIdx;
+                return (
+                  <div
+                    key={cat.id}
+                    aria-hidden={!isActive}
+                    className="absolute inset-0 will-change-[opacity,transform]"
+                    style={{
+                      opacity: isActive ? 1 : 0,
+                      transform: prefersReduced
+                        ? "none"
+                        : isActive
+                          ? "translateY(0%) translateZ(0)"
+                          : "translateY(10%) translateZ(0)",
+                      transition: prefersReduced
+                        ? "none"
+                        : "opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                      pointerEvents: isActive ? "auto" : "none",
+                    }}
+                  >
+                    <Image
+                      src={cat.image}
+                      alt={cat.imageAlt}
+                      fill
+                      loading="eager"
+                      decoding="sync"
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 60vw"
+                    />
+                  </div>
+                );
+              })}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E10] via-transparent to-black/30 pointer-events-none z-10" />
 
-              <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
+              <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-20">
                 <BevelBadge variant="accent">
                   <ScrambleText text={active.eyebrow} triggerKey={active.id} speedMs={20} />
                 </BevelBadge>
@@ -146,13 +158,12 @@ export function CategoryExplorer({
                 </span>
               </div>
 
-              {/* Stage Prev/Next Controls */}
-              <div className="absolute bottom-4 right-4 flex items-center gap-2 z-10">
+              <div className="absolute bottom-4 right-4 flex items-center gap-2 z-20">
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous category vehicle"
-                  className="w-10 h-10 rounded bg-black/70 hover:bg-[#E44620] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded bg-black/75 hover:bg-[#F2541B] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -160,7 +171,7 @@ export function CategoryExplorer({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next category vehicle"
-                  className="w-10 h-10 rounded bg-black/70 hover:bg-[#E44620] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded bg-black/75 hover:bg-[#F2541B] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -173,7 +184,7 @@ export function CategoryExplorer({
               </h3>
 
               <div className="mb-6">
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#A19994] mb-3">
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#A59D97] mb-3">
                   TYPICAL CARGO &amp; APPLICATIONS
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -189,7 +200,7 @@ export function CategoryExplorer({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10">
-                <div className="font-mono-tech text-xs text-[#A19994]">
+                <div className="font-mono-tech text-xs text-[#A59D97]">
                   DISPATCH ORIGIN:{" "}
                   <span className="text-white">METTUR / SALEM &rarr; ALL INDIA</span>
                 </div>

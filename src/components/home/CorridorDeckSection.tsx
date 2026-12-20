@@ -212,6 +212,8 @@ export function CorridorDeckSection() {
                     src={card.image}
                     alt={card.alt}
                     fill
+                    loading="eager"
+                    decoding="sync"
                     draggable={false}
                     className="object-cover pointer-events-none"
                     sizes="340px"

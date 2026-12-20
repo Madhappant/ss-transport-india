@@ -92,21 +92,29 @@ export function IntroPreloader() {
         </div>
 
         <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#111113] border border-white/15 shadow-2xl">
-          <Image
-            src={activeFrame.src}
-            alt={activeFrame.label}
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 768px) 90vw, 540px"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-center justify-between">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#F5B727]">
-              METTUR DAM • SALEM
-            </span>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-white px-2.5 py-1 rounded bg-[#F2541B]">
-              {activeFrame.label}
-            </span>
+          {PRELOADER_FRAMES.map((frame, idx) => (
+            <Image
+              key={frame.src}
+              src={frame.src}
+              alt={frame.label}
+              fill
+              loading="eager"
+              decoding="sync"
+              priority
+              className="object-cover transition-opacity duration-200"
+              style={{ opacity: idx === frameIdx ? 1 : 0 }}
+              sizes="(max-width: 768px) 90vw, 540px"
+            />
+          ))}
+          <div className="relative z-10 h-full w-full flex items-end p-4 bg-gradient-to-t from-black/90 via-black/30 to-transparent">
+            <div className="w-full flex items-center justify-between">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#F5B727]">
+                METTUR DAM • SALEM
+              </span>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-white px-2.5 py-1 rounded bg-[#F2541B]">
+                {activeFrame.label}
+              </span>
+            </div>
           </div>
         </div>
       </div>

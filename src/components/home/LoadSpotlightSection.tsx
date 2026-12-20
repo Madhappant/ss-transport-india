@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { BevelBadge } from "@/components/ui/BevelBadge";
@@ -57,12 +57,20 @@ export function LoadSpotlightSection() {
           </div>
 
           <p className="text-[#C9C4C0] max-w-md text-sm sm:text-base leading-relaxed">
-            Real dispatch evidence from our BharatBenz flatbed rig (<span className="font-mono-tech text-[#F5B727]" translate="no">TN 93 K 0011</span>)—engineered for plant equipment, steel fabrications, and oversized factory cargo.
+            Real dispatch evidence from our BharatBenz flatbed rig (
+            <span className="font-mono-tech text-[#F5B727]" translate="no">
+              TN 93 K 0011
+            </span>
+            )—engineered for plant equipment, steel fabrications, and oversized factory cargo.
           </p>
         </div>
 
         {/* Interactive Angle Tabs with layoutId Sliding Highlight */}
-        <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Heavy load inspection angles">
+        <div
+          className="flex flex-wrap gap-2 mb-6"
+          role="tablist"
+          aria-label="Heavy load inspection angles"
+        >
           {LOAD_ANGLES.map((angle, idx) => {
             const active = idx === activeIdx;
             return (
@@ -73,13 +81,19 @@ export function LoadSpotlightSection() {
                 aria-selected={active}
                 onClick={() => setActiveIdx(idx)}
                 className={`relative px-5 py-2.5 min-h-[44px] rounded-full font-mono-tech text-xs uppercase tracking-wider cursor-pointer transition-colors ${
-                  active ? "text-white" : "text-[#A59D97] hover:text-white border border-white/12"
+                  active
+                    ? "text-white"
+                    : "text-[#A59D97] hover:text-white border border-white/12"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="load-angle-pill"
-                    transition={prefersReduced ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 32 }}
+                    transition={
+                      prefersReduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 360, damping: 32 }
+                    }
                     className="absolute inset-0 rounded-full bg-gradient-to-r from-[#F2541B] to-[#8C2E20]"
                     aria-hidden="true"
                   />
@@ -92,35 +106,50 @@ export function LoadSpotlightSection() {
           })}
         </div>
 
-        {/* Framed Real Photo Stage */}
+        {/* Pre-Mounted Eager Real Photo Stack (All 3 Angles Loaded Upfront!) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[16/9]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={prefersReduced ? false : { opacity: 0.15, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReduced ? undefined : { opacity: 0.15 }}
-                transition={{ duration: 0.4, ease: [0.625, 0.05, 0, 1] }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={current.image}
-                  alt={current.alt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                />
-              </motion.div>
-            </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25 pointer-events-none" />
-            <div className="absolute top-4 left-4">
+          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden border border-white/15 bg-[#0A0A0C] aspect-[16/9]">
+            {LOAD_ANGLES.map((angle, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <div
+                  key={angle.id}
+                  aria-hidden={!isActive}
+                  className="absolute inset-0 will-change-[opacity,transform]"
+                  style={{
+                    opacity: isActive ? 1 : 0,
+                    transform: prefersReduced
+                      ? "none"
+                      : isActive
+                        ? "scale(1) translateZ(0)"
+                        : "scale(1.035) translateZ(0)",
+                    transition: prefersReduced
+                      ? "none"
+                      : "opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+                    pointerEvents: isActive ? "auto" : "none",
+                  }}
+                >
+                  <Image
+                    src={angle.image}
+                    alt={angle.alt}
+                    fill
+                    loading="eager"
+                    decoding="sync"
+                    priority={idx === 0}
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                  />
+                </div>
+              );
+            })}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 pointer-events-none z-10" />
+            <div className="absolute top-4 left-4 z-20">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-black/75 backdrop-blur-md border border-[#F5B727]/40 font-mono-tech text-[11px] text-[#F5B727]">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 VERIFIED CLIENT DISPATCH
               </span>
             </div>
-            <div className="absolute bottom-4 left-4 right-4">
+            <div className="absolute bottom-4 left-4 right-4 z-20">
               <p className="text-sm sm:text-base text-white/95 max-w-2xl leading-relaxed">
                 {current.caption}
               </p>
@@ -147,7 +176,10 @@ export function LoadSpotlightSection() {
                   "Direct factory-to-site transport without re-handling",
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#F2541B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2
+                      className="w-4 h-4 text-[#F2541B] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
                     <span>{pt}</span>
                   </li>
                 ))}

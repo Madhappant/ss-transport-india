@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { SiteImage as Image } from "@/components/ui/SiteImage";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 import { Plus, Minus, ShieldCheck } from "lucide-react";
+import { SiteImage as Image } from "@/components/ui/SiteImage";
 import { HOME_PROCESS_STEPS } from "@/data/fleet-and-services";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { LineReveal, ScrambleText } from "@/components/motion/RegistixMotion";
@@ -26,7 +26,13 @@ export function ProcessShowcase() {
     offset: ["start start", "end end"],
   });
 
-  const progressScaleY = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const progressScaleY = useTransform(smoothProgress, [0, 1], [0.08, 1]);
 
   useEffect(() => {
     return scrollYProgress.on("change", (val) => {
@@ -43,8 +49,7 @@ export function ProcessShowcase() {
   const current = HOME_PROCESS_STEPS[activeIdx];
 
   return (
-    <section className="bg-[#F5F5F5] border-t border-[#141414]/10">
-      {/* Tall Desktop Scroll-Scrubbed Track; Normal Flow on Mobile */}
+    <section className="bg-[#F6F6F4] border-t border-[#0E0E10]/10">
       <div
         ref={stageContainerRef}
         className="lg:min-h-[210vh] relative py-16 sm:py-24 lg:py-0"
@@ -56,15 +61,14 @@ export function ProcessShowcase() {
                 <BevelBadge variant="accent" className="mb-3">
                   <ScrambleText text="HOW IT WORKS" indicator />
                 </BevelBadge>
-                <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#141414] leading-[1.08]">
+                <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#0E0E10] leading-[1.08]">
                   <LineReveal>
                     We take control of your cargo from factory gate to verified Proof of Delivery.
                   </LineReveal>
                 </h2>
               </div>
 
-              {/* Registix-style Step Indicator & Vertical Scrub Progress Bar */}
-              <div className="hidden lg:flex items-center gap-4 bg-white border border-[#141414]/12 px-5 py-3.5 rounded-xl shrink-0">
+              <div className="hidden lg:flex items-center gap-4 bg-white border border-[#0E0E10]/12 px-5 py-3.5 rounded-xl shrink-0">
                 <div className="flex flex-col gap-1.5">
                   {HOME_PROCESS_STEPS.map((step, i) => {
                     const isActive = i === activeIdx;
@@ -77,13 +81,13 @@ export function ProcessShowcase() {
                       >
                         <span
                           className={`font-mono-tech text-xs font-semibold transition-opacity duration-300 ${
-                            isActive ? "opacity-100 text-[#E44620]" : "opacity-45 text-[#141414]"
+                            isActive ? "opacity-100 text-[#F2541B]" : "opacity-45 text-[#0E0E10]"
                           }`}
                         >
                           {step.number}
                         </span>
                         <span
-                          className="h-[2px] w-6 bg-[#141414] origin-left transition-transform duration-300"
+                          className="h-[2px] w-6 bg-[#0E0E10] origin-left transition-transform duration-300"
                           style={{
                             transform: isActive ? "scaleX(1)" : "scaleX(0)",
                           }}
@@ -93,9 +97,9 @@ export function ProcessShowcase() {
                     );
                   })}
                 </div>
-                <div className="w-[3px] h-14 bg-[#141414]/15 rounded-full overflow-hidden relative">
+                <div className="w-[3px] h-14 bg-[#0E0E10]/15 rounded-full overflow-hidden relative">
                   <motion.div
-                    className="w-full h-full bg-[#E44620] origin-top"
+                    className="w-full h-full bg-gradient-to-b from-[#F5B727] to-[#F2541B] origin-top"
                     style={prefersReduced ? { scaleY: 1 } : { scaleY: progressScaleY }}
                   />
                 </div>
@@ -103,31 +107,46 @@ export function ProcessShowcase() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Animated Media Card */}
+              {/* Left Pre-Mounted Eager Image Stack (Zero Unmount / Zero Load Flicker) */}
               <div className="lg:col-span-6">
-                <div className="relative rounded-2xl overflow-hidden bg-[#141414] text-white border border-[#141414] shadow-2xl">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={current.id}
-                        initial={prefersReduced ? false : { opacity: 0.25, scale: 1.03 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={prefersReduced ? undefined : { opacity: 0.25 }}
-                        transition={{ duration: 0.35, ease: [0.625, 0.05, 0, 1] }}
-                        className="absolute inset-0"
-                      >
-                        <Image
-                          src={current.image}
-                          alt={current.imageAlt}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/15 to-black/35" />
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
-                      <span className="font-mono-tech text-xs px-3 py-1 rounded bg-[#E44620] text-white font-semibold">
+                <div className="relative rounded-2xl overflow-hidden bg-[#0E0E10] text-white border border-[#0E0E10] shadow-2xl">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E0E10]">
+                    {HOME_PROCESS_STEPS.map((step, idx) => {
+                      const isActive = idx === activeIdx;
+                      return (
+                        <div
+                          key={step.id}
+                          aria-hidden={!isActive}
+                          className="absolute inset-0 will-change-[opacity,transform]"
+                          style={{
+                            opacity: isActive ? 1 : 0,
+                            transform: prefersReduced
+                              ? "none"
+                              : isActive
+                                ? "scale(1) translateZ(0)"
+                                : "scale(1.04) translateZ(0)",
+                            transition: prefersReduced
+                              ? "none"
+                              : "opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+                            pointerEvents: isActive ? "auto" : "none",
+                          }}
+                        >
+                          <Image
+                            src={step.image}
+                            alt={step.imageAlt}
+                            fill
+                            loading="eager"
+                            decoding="sync"
+                            priority={idx === 0}
+                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                          />
+                        </div>
+                      );
+                    })}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E10] via-[#0E0E10]/15 to-black/35 pointer-events-none z-10" />
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3 z-20">
+                      <span className="font-mono-tech text-xs px-3 py-1 rounded bg-[#F2541B] text-white font-semibold">
                         STEP {current.number} / 03
                       </span>
                       <BevelBadge variant="dark">
@@ -140,7 +159,7 @@ export function ProcessShowcase() {
                     </div>
                   </div>
 
-                  <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#141414]">
+                  <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0E0E10]">
                     <div className="flex items-center gap-3">
                       <ShieldCheck
                         className="w-5 h-5 text-[#16A34A] shrink-0"
@@ -150,7 +169,7 @@ export function ProcessShowcase() {
                         {current.metric}
                       </span>
                     </div>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#A19994]">
+                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#A59D97]">
                       S S TRANSPORT VERIFIED
                     </span>
                   </div>
@@ -158,7 +177,7 @@ export function ProcessShowcase() {
               </div>
 
               {/* Right Interactive 01 / 02 / 03 Accordion Steps */}
-              <div className="lg:col-span-6 divide-y divide-[#141414]/15 border-y border-[#141414]/15 bg-white/60 rounded-xl px-5 sm:px-7">
+              <div className="lg:col-span-6 divide-y divide-[#0E0E10]/15 border-y border-[#0E0E10]/15 bg-white/80 rounded-xl px-5 sm:px-7 shadow-xs">
                 {HOME_PROCESS_STEPS.map((step, idx) => {
                   const isOpen = activeIdx === idx;
                   return (
@@ -172,7 +191,7 @@ export function ProcessShowcase() {
                         <div className="flex items-baseline gap-4">
                           <span
                             className={`font-mono-tech text-sm font-semibold transition-colors ${
-                              isOpen ? "text-[#E44620]" : "text-[#665F5B]"
+                              isOpen ? "text-[#F2541B]" : "text-[#5C5551]"
                             }`}
                           >
                             {step.number}
@@ -181,8 +200,8 @@ export function ProcessShowcase() {
                             <h3
                               className={`font-display text-xl sm:text-2xl font-semibold transition-colors ${
                                 isOpen
-                                  ? "text-[#141414]"
-                                  : "text-[#141414]/70 group-hover:text-[#141414]"
+                                  ? "text-[#0E0E10]"
+                                  : "text-[#0E0E10]/70 group-hover:text-[#0E0E10]"
                               }`}
                             >
                               {step.title}
@@ -206,8 +225,8 @@ export function ProcessShowcase() {
                         <span
                           className={`mt-1 w-9 h-9 rounded-[4px] flex items-center justify-center shrink-0 transition-colors ${
                             isOpen
-                              ? "bg-[#E44620] text-white"
-                              : "bg-[#141414]/8 text-[#141414] group-hover:bg-[#141414]/15"
+                              ? "bg-[#F2541B] text-white"
+                              : "bg-[#0E0E10]/8 text-[#0E0E10] group-hover:bg-[#0E0E10]/15"
                           }`}
                           aria-hidden="true"
                         >
