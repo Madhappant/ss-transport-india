@@ -140,7 +140,7 @@ export function CategoryExplorer({
                       alt={cat.imageAlt}
                       fill
                       loading="eager"
-                      decoding="sync"
+                      decoding="async"
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 60vw"
                     />

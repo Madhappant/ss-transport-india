@@ -1,0 +1,44 @@
+# S S Transport
+
+> Direct, GST-registered Pan-India Full Truckload (FTL), Closed Container (BharatBenz), Flatbed ODC, and Heavy Open-Body Lorry (Ashok Leyland) transport operating from Veerakkalpudur, Mettur Dam, Salem, Tamil Nadu, India since 2018.
+
+## Business Identity & Verified Credentials
+- **Trade Name:** S S Transport (`S.S TRANSPORT`)
+- **Proprietor / Legal Name:** Satheesh Kumar A (Proprietorship)
+- **GSTIN:** 33FMQPS2722N1ZE (Regular, Form GST REG-06, issued 22/01/2026, Mettur Jurisdictional Office, Tamil Nadu)
+- **Verification & Track Record:** Aadhaar Verified; 1,072+ loads completed since 2018 (4.2/5.0 rating across 82 ratings reported on verified transport marketplace listing — `[VERIFY: live listing URL]`)
+- **Primary Dispatch / WhatsApp:** +91 90873 34116
+- **Operations Desk:** +91 90426 49233
+- **Email:** sstransport2018@gmail.com
+- **Address:** 3/3/26, Ramesh Metal Main Road, Bhavani Road, Raman Nagar, Veerakkalpudur, Mettur Taluk, Mettur Dam, Salem, Tamil Nadu - 636404, India
+- **Business Hours:** [VERIFY: exact dispatch office hours]
+- **Languages Supported:** English, Tamil
+
+## Core Services & Fleet
+- **Direct Full Truckload (FTL):** Dedicated point-to-point truckloads with zero intermediate hub re-handling.
+- **BharatBenz Closed Container Trucks:** Weather-sealed steel containers for FMCG cartons, white goods, electronics, textiles, and palletized shipments.
+- **Ashok Leyland Heavy Open-Body Lorries:** Crane- and forklift-accessible cargo decks for steel coils, pipes, silicon alloys, bagged minerals, and industrial materials.
+- **BharatBenz Heavy Flatbed / ODC Rigs (e.g., TN 93 K 0011):** Oversized industrial machinery, pressure vessels, and structural project cargo secured with ratchet straps and chains.
+
+## Service Areas & Key Corridors
+- **Origin Hub:** Mettur Dam, Veerakkalpudur, Salem, Erode, Namakkal, Coimbatore, Hosur (NH-44 & NH-544 access)
+- **South India:** Chennai, Bengaluru, Hyderabad, Kochi, Madurai, Tiruppur
+- **West India:** Mumbai / JNPT, Pune, Chakan, Vapi, Surat, Ahmedabad
+- **North & East India:** Delhi NCR, Gurgaon, Bhiwadi, Jaipur, Kolkata
+
+## Booking Workflow
+1. Call +91 90873 34116, message on WhatsApp, or submit the 2-step Quote Form at `/contact/` with origin, destination, cargo type, weight, and loading date.
+2. Receive direct availability check, vehicle match, and trip quote from the operations desk (no brokerage layers).
+3. Receive vehicle registration number and driver contact for Part-B E-Way Bill updates prior to factory exit, followed by Lorry Receipt (LR) and Proof of Delivery (POD).
+
+## Canonical Pages
+*(Currently hosted on GitHub Pages — update base URL once custom domain `[VERIFY: e.g. https://sstransport.in]` is connected.)*
+- [Home](https://madhappant.github.io/ss-transport-india/): All-India FTL & container transport overview
+- [Fleet & Services](https://madhappant.github.io/ss-transport-india/services/): Fleet specs, dispatch stages, and cargo handling
+- [For Shippers](https://madhappant.github.io/ss-transport-india/shippers/): Corporate B2B & recurring dispatch partnerships
+- [Pan-India Corridors](https://madhappant.github.io/ss-transport-india/corridors/): Active lane coverage and transit planning
+- [About & Verification](https://madhappant.github.io/ss-transport-india/about/): Proprietor details, GST dossier, and real fleet gallery
+- [FAQ](https://madhappant.github.io/ss-transport-india/faq/): 15 concise answers on routes, FTL vs PTL, pricing factors, GST, and booking
+- [Logistics Knowledge Base](https://madhappant.github.io/ss-transport-india/knowledge/): Guides on FTL, container vs open-body, GST/E-Way bills, and corridors
+- [Fleet Updates](https://madhappant.github.io/ss-transport-india/updates/): Milestones and operational logs
+- [Contact & Freight Quote](https://madhappant.github.io/ss-transport-india/contact/): Direct phone, WhatsApp, office map, and 2-step quote request

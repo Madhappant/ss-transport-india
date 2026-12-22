@@ -105,6 +105,9 @@ export default function PortalDashboardPage() {
             <BevelBadge variant="accent" className="mb-2">
               PREVIEW WORKSPACE
             </BevelBadge>
+            <h1 className="font-display text-xl font-semibold text-white mb-1">
+              SS DispatchPro Dashboard
+            </h1>
             <p className="text-sm text-[#D4D0CD]">
               Sample LRs demonstrate the tracking interface; quotes submitted via the{" "}
               <Link href="/contact" className="text-white underline">

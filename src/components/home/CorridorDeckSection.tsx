@@ -20,7 +20,7 @@ const FLEET_DECK_CARDS = [
     title: "BharatBenz Closed Container",
     caption:
       "Signature white cab & oxide-red container with white bands operating Pan-India corridors from Mettur Dam.",
-    image: "/images/fleet/hero-real-bharatbenz.jpg",
+    image: "/images/fleet/hero-real-bharatbenz.webp",
     alt: "Official S S Transport white cab and oxide-red BharatBenz container truck",
   },
   {
@@ -30,7 +30,7 @@ const FLEET_DECK_CARDS = [
     title: "Heavy Pressure Vessel Flatbed",
     caption:
       "Actual BharatBenz multi-axle flatbed rig hauling industrial steel pressure vessel & hopper duct.",
-    image: "/images/loads/load1-flatbed-side.jpg",
+    image: "/images/loads/load1-flatbed-side.webp",
     alt: "S S Transport BharatBenz flatbed trailer carrying heavy steel pressure vessel",
   },
   {
@@ -40,7 +40,7 @@ const FLEET_DECK_CARDS = [
     title: "Oxide-Red Steel Container",
     caption:
       "Tamper-evident rear lockable steel enclosures suited for FMCG, appliances, and palletized loads.",
-    image: "/images/studio/ss-container-side-studio.jpg",
+    image: "/images/studio/ss-container-side-studio.webp",
     alt: "SS Transport BharatBenz oxide-red container truck studio profile",
   },
   {
@@ -50,7 +50,7 @@ const FLEET_DECK_CARDS = [
     title: "Multi-Axle Flatbed Trailer",
     caption:
       "Engineered for boiler tanks, reactors, steel coils, and oversized machinery across India.",
-    image: "/images/studio/ss-flatbed-odc-studio.jpg",
+    image: "/images/studio/ss-flatbed-odc-studio.webp",
     alt: "SS Transport BharatBenz flatbed trailer studio render with pressure vessel",
   },
   {
@@ -60,7 +60,7 @@ const FLEET_DECK_CARDS = [
     title: "Direct Highway Dispatch",
     caption:
       "Point-to-point FTL routing connecting Tamil Nadu factories to Chennai, Bengaluru, Mumbai, Pune, and Delhi NCR.",
-    image: "/images/studio/ss-highway-corridor.jpg",
+    image: "/images/studio/ss-highway-corridor.webp",
     alt: "SS Transport container truck moving along expressway corridor at dusk",
   },
 ];

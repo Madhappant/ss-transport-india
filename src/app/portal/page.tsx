@@ -13,9 +13,9 @@ export default function PortalIndexPage() {
 
   return (
     <div className="min-h-screen bg-[#141414] text-white flex flex-col items-center justify-center gap-4 px-5 text-center">
-      <p className="font-mono-tech text-xs uppercase tracking-wider text-[#A19994]">
+      <h1 className="font-mono-tech text-xs uppercase tracking-wider text-[#A19994]">
         Redirecting to SS DispatchPro…
-      </p>
+      </h1>
       <Link
         href="/portal/login"
         className="font-mono-tech text-xs uppercase underline text-[#E44620]"

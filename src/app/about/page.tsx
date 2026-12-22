@@ -5,20 +5,26 @@ import { ShieldCheck, FileCheck2, Star, Award } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { NeswButton } from "@/components/ui/NeswButton";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { BRAND } from "@/data/brand";
+import { buildMetadata, buildOrganizationJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Company & Verification",
+export const metadata: Metadata = buildMetadata({
+  title: "About Us & GST Verification Dossier",
   description:
-    "About S S Transport — Founded in 2018 by proprietor Satheesh Kumar A in Veerakkalpudur, Mettur Dam, Salem. GSTIN 33FMQPS2722N1ZE, Aadhaar verified, 1,072+ loads.",
-};
+    "About S S Transport — founded in 2018 by Satheesh Kumar A in Mettur Dam, Salem. GSTIN 33FMQPS2722N1ZE, Aadhaar verified, 1,072+ Pan-India loads completed.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
       {/* Editorial Hero (mirrors Registix /about) */}
+      <JsonLd data={buildOrganizationJsonLd()} />
       <section className="bg-[#141414] text-white pt-32 pb-20 sm:pb-28">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-6">
+          <Breadcrumbs dark items={[{ name: "About", path: "/about" }]} />
           <BevelBadge variant="accent">ABOUT S S TRANSPORT</BevelBadge>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold max-w-4xl leading-[1.06]">
             We didn&apos;t just put trucks on the road—we built dependable Pan-India
@@ -155,7 +161,7 @@ export default function AboutPage() {
             <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/fleet/hero-real-bharatbenz.jpg"
+                  src="/images/fleet/hero-real-bharatbenz.webp"
                   alt="S S Transport official BharatBenz white cab and oxide-red container truck"
                   fill
                   className="object-cover"
@@ -179,7 +185,7 @@ export default function AboutPage() {
             <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/loads/load1-flatbed-side.jpg"
+                  src="/images/loads/load1-flatbed-side.webp"
                   alt="S S Transport BharatBenz flatbed trailer TN 93 K 0011 carrying heavy pressure vessel"
                   fill
                   className="object-cover"
@@ -203,7 +209,7 @@ export default function AboutPage() {
             <figure className="bg-[#0E0E10] text-white rounded-2xl overflow-hidden border border-[#141414]">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/fleet/ashok-leyland-lorry.jpg"
+                  src="/images/fleet/ashok-leyland-lorry.webp"
                   alt="S S Transport orange Ashok Leyland heavy cargo lorry"
                   fill
                   className="object-cover"

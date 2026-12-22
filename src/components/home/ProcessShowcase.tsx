@@ -136,8 +136,7 @@ export function ProcessShowcase() {
                             alt={step.imageAlt}
                             fill
                             loading="eager"
-                            decoding="sync"
-                            priority={idx === 0}
+                            decoding="async"
                             className="object-cover"
                             sizes="(max-width: 1024px) 100vw, 50vw"
                           />

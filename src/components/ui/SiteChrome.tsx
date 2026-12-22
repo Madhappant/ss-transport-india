@@ -176,6 +176,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               ))}
               <li>
                 <Link
+                  href="/faq"
+                  className="flex items-center justify-between py-3.5 font-display text-lg font-medium text-white hover:text-[#E44620]"
+                >
+                  <span>Transport FAQs</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#E44620]" aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/knowledge"
                   className="flex items-center justify-between py-3.5 font-display text-lg font-medium text-white hover:text-[#E44620]"
                 >
@@ -264,10 +273,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 className="flex items-start gap-2.5 text-sm text-[#D4D0CD] hover:text-white transition-colors leading-relaxed"
               >
                 <MapPin className="w-4 h-4 text-[#E44620] shrink-0 mt-1" aria-hidden="true" />
-                <span>
-                  3/3/26, Ramesh Metal Main Road, Bhavani Road (Opp. Silicon),
-                  Veerakkalpudur, Mettur Dam, Salem, Tamil Nadu - 636404
-                </span>
+                <span>{BRAND.address.canonical}</span>
               </a>
             </div>
 
@@ -329,6 +335,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                   <li>
                     <Link href="/corridors" className="hover:text-white transition-colors">
                       Pan-India Corridors
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/faq" className="hover:text-white transition-colors">
+                      Freight FAQs
                     </Link>
                   </li>
                   <li>

@@ -5,12 +5,14 @@ interface BrandCrestProps {
   compact?: boolean;
   darkSurface?: boolean;
   size?: "sm" | "md" | "lg";
+  priority?: boolean;
   className?: string;
 }
 
 export function BrandCrest({
   compact = false,
   size = "md",
+  priority = false,
   className = "",
 }: BrandCrestProps) {
   if (compact) {
@@ -27,7 +29,7 @@ export function BrandCrest({
           alt="S.S Transport"
           width={140}
           height={36}
-          priority
+          priority={priority}
           className={`${dims} object-contain drop-shadow-[0_2px_8px_rgba(245,183,39,0.22)]`}
         />
       </span>
@@ -48,7 +50,7 @@ export function BrandCrest({
         alt="S.S Transport"
         width={220}
         height={76}
-        priority
+        priority={priority}
         className={`${fullDims} object-contain drop-shadow-[0_2px_10px_rgba(242,84,27,0.2)]`}
       />
     </span>

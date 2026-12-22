@@ -60,7 +60,7 @@ export const HOME_PROCESS_STEPS: ProcessStep[] = [
     description:
       "Speak directly with proprietor Satheesh Kumar A and the Mettur dispatch desk. From BharatBenz closed containers to multi-axle flatbed ODC trailers, every truck placement is tracked and accountable.",
     metric: "1,072+ Verified Loads Completed",
-    image: "/images/studio/ss-container-side-studio.jpg",
+    image: "/images/studio/ss-container-side-studio.webp",
     imageAlt: "SS Transport BharatBenz oxide-red container truck in dark studio lighting",
   },
   {
@@ -71,7 +71,7 @@ export const HOME_PROCESS_STEPS: ProcessStep[] = [
     description:
       "Originating from the Mettur Dam & Salem industrial corridor, our trucks operate across South, West, North, and East India—handling factory dispatches, warehouse transfers, and heavy project runs.",
     metric: "4.2 / 5.0 Very Good (82 Ratings)",
-    image: "/images/studio/ss-highway-corridor.jpg",
+    image: "/images/studio/ss-highway-corridor.webp",
     imageAlt: "SS Transport container truck operating on an Indian highway at dusk",
   },
   {
@@ -82,7 +82,7 @@ export const HOME_PROCESS_STEPS: ProcessStep[] = [
     description:
       "Enterprise-ready documentation from day one: regular GST registration (33FMQPS2722N1ZE), Aadhaar-verified fleet identity, clean Lorry Receipts (LR), E-Way Bill coordination, and prompt Proof of Delivery.",
     metric: "100% GST Input Credit Ready",
-    image: "/images/fleet/hero-real-bharatbenz.jpg",
+    image: "/images/fleet/hero-real-bharatbenz.webp",
     imageAlt: "Actual S S Transport BharatBenz container truck ready for loading",
   },
 ];
@@ -97,7 +97,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Sealed steel container bodies engineered for moisture-sensitive, high-value, and palletized commercial cargo requiring lock-and-key highway security across state borders.",
     specs: "20ft – 32ft SXL / MXL • Up to 18 Tons",
     subTags: ["FMCG Cartons", "Packaged Foods", "Electronics", "Pharma & Hygiene", "E-Commerce", "Textiles"],
-    image: "/images/studio/ss-container-side-studio.jpg",
+    image: "/images/studio/ss-container-side-studio.webp",
     imageAlt: "SS Transport closed container heavy transport truck on dark studio floor",
     queryType: "container",
   },
@@ -110,7 +110,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Multi-axle BharatBenz flatbed rigs built for oversized industrial pressure vessels, steel duct fabrications, flanged tanks, and crane-loaded machinery secured with ratchet lashing.",
     specs: "Multi-Axle Flatbed • 20 – 35+ Tons",
     subTags: ["Pressure Vessels", "Industrial Ducts", "Boiler Tanks", "Steel Coils", "Plant Machinery"],
-    image: "/images/studio/ss-flatbed-odc-studio.jpg",
+    image: "/images/studio/ss-flatbed-odc-studio.webp",
     imageAlt: "SS Transport BharatBenz flatbed trailer loaded with steel pressure vessel and hopper frame",
     queryType: "open_lorry",
   },
@@ -123,7 +123,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Direct factory-gate loading straight to destination unloading bay without hub re-handling, reducing transit time and eliminating mid-route cargo damage.",
     specs: "Dedicated Vehicle • All India Permits",
     subTags: ["Direct Dispatch", "Zero Re-Handling", "Express Transit", "Single Consignor", "Multi-Point Drop"],
-    image: "/images/studio/ss-hero-master-dark.jpg",
+    image: "/images/studio/ss-hero-master-dark.webp",
     imageAlt: "SS Transport BharatBenz full truckload container carrier",
     queryType: "spot_ftl",
   },
@@ -136,7 +136,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Deep familiarity with Salem and Mettur Dam industrial estates—moving ferro-alloys, silicon products, industrial chemicals, bagged minerals, and foundry inputs safely.",
     specs: "Tarpaulin & Flatbed • Heavy Payload",
     subTags: ["Ferro-Alloys", "Silicon Cargo", "Bagged Minerals", "PVC & Chemicals", "Foundry Inputs"],
-    image: "/images/loads/load1-flatbed-side.jpg",
+    image: "/images/loads/load1-flatbed-side.webp",
     imageAlt: "Actual S S Transport BharatBenz flatbed hauling heavy industrial steel vessel",
     queryType: "open_lorry",
   },
@@ -149,7 +149,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Recurring monthly or weekly placement commitments for manufacturers needing dependable GST-invoiced capacity, consistent rates, and reliable gate-in timings.",
     specs: "SLA Placement • GST Monthly Billing",
     subTags: ["Plant Dispatch", "Distributor Supply", "Fixed Corridors", "GST Invoices", "Dedicated Account"],
-    image: "/images/studio/ss-highway-corridor.jpg",
+    image: "/images/studio/ss-highway-corridor.webp",
     imageAlt: "SS Transport container truck moving along expressway corridor",
     queryType: "contract",
   },
@@ -162,7 +162,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Clean, dry deck interiors suitable for forklift-loaded wooden pallets, stretch-wrapped export boxes, steel hardware, and retail distribution center replenishments.",
     specs: "Flat Deck • Moisture Protected",
     subTags: ["White Goods", "Steel Components", "Wrapped Pallets", "Carton Loads", "DC Replenishment"],
-    image: "/images/studio/ss-hero-light-cargo.jpg",
+    image: "/images/studio/ss-hero-light-cargo.webp",
     imageAlt: "Industrial steel flanged components and export pallets with amber-orange straps",
     queryType: "container",
   },
@@ -175,7 +175,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Open-top flatbed flexibility for lathes, generators, transformers, reactors, and plant fabrication units with secure belt and chain lashing.",
     specs: "Crane-Friendly • Custom Securing",
     subTags: ["CNC & Lathes", "DG Sets", "Reactors", "Fabrication", "Plant Relocation"],
-    image: "/images/loads/load1-vessel-front.jpg",
+    image: "/images/loads/load1-vessel-front.webp",
     imageAlt: "Heavy cylindrical steel vessel lashed with orange ratchet belts",
     queryType: "open_lorry",
   },
@@ -188,7 +188,7 @@ export const CORE_CATEGORIES: CategoryItem[] = [
       "Tap into S S Transport trucks returning toward Tamil Nadu, Karnataka, and Maharashtra corridors for rapid placement at competitive spot market freight rates.",
     specs: "Fast Dispatch • Competitive Spot Rates",
     subTags: ["Southbound Return", "TN Inbound", "Spot Availability", "Verified Drivers"],
-    image: "/images/fleet/hero-real-bharatbenz.jpg",
+    image: "/images/fleet/hero-real-bharatbenz.webp",
     imageAlt: "Actual S S Transport BharatBenz container unit ready for return load",
     queryType: "spot_ftl",
   },
@@ -345,7 +345,7 @@ export const FLEET_UPDATES: UpdateItem[] = [
     summary:
       "Multi-axle BharatBenz flatbed successfully dispatched oversized cylindrical pressure vessel and structural duct fabrication with heavy ratchet belt lashing.",
     badge: "ODC PROJECT CARGO",
-    image: "/images/loads/load1-flatbed-side.jpg",
+    image: "/images/loads/load1-flatbed-side.webp",
   },
   {
     id: "gst-regular-2026",
@@ -355,7 +355,7 @@ export const FLEET_UPDATES: UpdateItem[] = [
     summary:
       "S S Transport formalized Regular GST registration (GSTIN 33FMQPS2722N1ZE) in Veerakkalpudur, Mettur Taluk, streamlining GST-compliant freight billing for corporate shippers.",
     badge: "COMPLIANCE",
-    image: "/images/studio/ss-hero-light-cargo.jpg",
+    image: "/images/studio/ss-hero-light-cargo.webp",
   },
   {
     id: "1072-loads-milestone",
@@ -365,7 +365,7 @@ export const FLEET_UPDATES: UpdateItem[] = [
     summary:
       "Crossed 1,072 verified road freight dispatches across India while maintaining a 4.2 / 5.0 'Very Good' score across 82 independent transporter ratings.",
     badge: "TRACK RECORD",
-    image: "/images/studio/ss-highway-corridor.jpg",
+    image: "/images/studio/ss-highway-corridor.webp",
   },
   {
     id: "bharatbenz-container-ops",
@@ -375,7 +375,7 @@ export const FLEET_UPDATES: UpdateItem[] = [
     summary:
       "Dedicated BharatBenz containerized unit in oxide-red & white livery delivering sealed, moisture-free transit for packaged goods and factory transfers across India.",
     badge: "CLOSED CONTAINER",
-    image: "/images/fleet/hero-real-bharatbenz.jpg",
+    image: "/images/fleet/hero-real-bharatbenz.webp",
   },
   {
     id: "pan-india-hub-expansion",
@@ -385,7 +385,7 @@ export const FLEET_UPDATES: UpdateItem[] = [
     summary:
       "Streamlined FTL truck placement connecting Veerakkalpudur, Mettur Dam, and Salem factories directly to Chennai, Bengaluru, Hyderabad, Pune, Mumbai, and Delhi NCR.",
     badge: "ALL OVER INDIA",
-    image: "/images/studio/ss-container-side-studio.jpg",
+    image: "/images/studio/ss-container-side-studio.webp",
   },
 ];
 

@@ -7,18 +7,46 @@ import { AccordionList } from "@/components/ui/AccordionList";
 import { CategoryExplorer } from "@/components/ui/CategoryExplorer";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
 import { LoadSpotlightSection } from "@/components/home/LoadSpotlightSection";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/ui/JsonLd";
 import {
   VENDOR_PILLARS,
   CARGO_CONDITIONS,
   VENDOR_FAQS,
 } from "@/data/fleet-and-services";
 import { BRAND } from "@/data/brand";
+import { buildMetadata, buildServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Fleet & Services",
+export const metadata: Metadata = buildMetadata({
+  title: "Pan-India FTL & Container Fleet Services",
   description:
-    "Explore S S Transport's Pan-India Full Truckload (FTL), BharatBenz Closed Container, and Ashok Leyland Heavy Open-Body fleet services.",
-};
+    "Book direct Pan-India Full Truckload (FTL), BharatBenz closed container, flatbed ODC & Ashok Leyland heavy lorry transport from Mettur Dam and Salem.",
+  path: "/services",
+});
+
+const FLEET_COMPARISON = [
+  {
+    vehicle: "BharatBenz Closed Container",
+    protection: "Rigid steel enclosure, tamper-evident rear door seal",
+    loading: "Rear dock / pallet jack / manual stack",
+    idealCargo: "FMCG cartons, electronics, appliances, textiles, packaged goods",
+    capacityNote: "Confirm container ft & MT on quote",
+  },
+  {
+    vehicle: "Ashok Leyland Heavy Open-Body Lorry",
+    protection: "Heavy-duty tarpaulin sheet & rope/belt securing",
+    loading: "Overhead crane, side forklift, dock ramp",
+    idealCargo: "Steel coils, silicon alloys, pipes, bagged raw materials, hardware",
+    capacityNote: "Confirm axle class & MT on quote",
+  },
+  {
+    vehicle: "BharatBenz Flatbed / ODC Rig (TN 93 K 0011)",
+    protection: "Steel chains, amber/orange ratchet straps & cradles",
+    loading: "Overhead crane / heavy-duty mobile crane",
+    idealCargo: "Pressure vessels, duct frames, industrial machinery, project cargo",
+    capacityNote: "Confirm L×W×H & MT before dispatch",
+  },
+];
 
 const DISPATCH_STAGES = [
   { code: "01", label: "QUANTIFY", detail: "Origin, drop, tonnage & vehicle fit" },
@@ -31,9 +59,38 @@ export default function ServicesPage() {
   return (
     <>
       {/* Dark Hero (mirrors Registix /vendors) */}
+      <JsonLd
+        data={buildServiceJsonLd([
+          {
+            name: "Direct Full Truckload (FTL) Road Transport",
+            serviceType: "Full Truckload Freight",
+            description:
+              "Dedicated point-to-point Pan-India road transport from Mettur Dam and Salem with zero intermediate transshipment.",
+          },
+          {
+            name: "BharatBenz Closed Container Transport",
+            serviceType: "Closed Container Truck Hire",
+            description:
+              "Weather-sealed steel container trucks for FMCG cartons, white goods, electronics, textiles, and palletized shipments.",
+          },
+          {
+            name: "Ashok Leyland Heavy Open-Body Lorry Transport",
+            serviceType: "Heavy Open-Body Freight",
+            description:
+              "Crane- and forklift-accessible open-body lorries for steel coils, silicon alloys, pipes, and industrial raw materials.",
+          },
+          {
+            name: "Flatbed & ODC Project Cargo Dispatch",
+            serviceType: "Oversized Industrial Cargo Transport",
+            description:
+              "Multi-axle flatbed prime movers (including TN 93 K 0011) for pressure vessels, duct frames, and heavy engineering machinery.",
+          },
+        ])}
+      />
       <section className="bg-[#000000] text-white pt-32 pb-20 sm:pb-28">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
+            <Breadcrumbs dark items={[{ name: "Fleet & Services", path: "/services" }]} />
             <div className="flex flex-wrap gap-2">
               <BevelBadge variant="accent">FLEET &amp; SERVICES</BevelBadge>
               <BevelBadge variant="outline-dark">ALL OVER INDIA</BevelBadge>
@@ -60,7 +117,7 @@ export default function ServicesPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#0E0E10]">
               <Image
-                src="/images/studio/ss-flatbed-odc-studio.jpg"
+                src="/images/studio/ss-flatbed-odc-studio.webp"
                 alt="SS Transport BharatBenz flatbed trailer carrying industrial pressure vessel in dark studio"
                 fill
                 priority
@@ -130,6 +187,50 @@ export default function ServicesPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Answer-First Vehicle Comparison Table */}
+      <section className="py-20 sm:py-24 bg-[#F6F6F4] border-b border-[#141414]/10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <BevelBadge variant="outline-light">FLEET SELECTION GUIDE</BevelBadge>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#141414]">
+              Which S S Transport truck fits your cargo best?
+            </h2>
+            <p className="text-sm sm:text-base text-[#4D4744] leading-relaxed">
+              Match your shipment to a BharatBenz closed container when weather protection and
+              seal integrity matter, an Ashok Leyland open-body lorry for crane-loaded steel
+              and minerals, or a heavy flatbed rig for oversized industrial pressure vessels
+              and machinery requiring strap and chain lashing.
+            </p>
+          </div>
+          <div className="overflow-x-auto bg-white border border-[#141414]/12 rounded-2xl shadow-xs">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-[#141414]/12 bg-[#0E0E10] text-white font-mono-tech text-xs uppercase tracking-wider">
+                  <th className="py-4 px-5">Vehicle Class</th>
+                  <th className="py-4 px-5">Cargo Protection</th>
+                  <th className="py-4 px-5">Loading Method</th>
+                  <th className="py-4 px-5">Best Suited Cargo</th>
+                  <th className="py-4 px-5">Capacity Spec</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#141414]/10 text-[#3A3532]">
+                {FLEET_COMPARISON.map((row) => (
+                  <tr key={row.vehicle}>
+                    <td className="py-4 px-5 font-semibold text-[#141414]">{row.vehicle}</td>
+                    <td className="py-4 px-5">{row.protection}</td>
+                    <td className="py-4 px-5">{row.loading}</td>
+                    <td className="py-4 px-5">{row.idealCargo}</td>
+                    <td className="py-4 px-5 font-mono-tech text-xs text-[#665F5B]">
+                      {row.capacityNote}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

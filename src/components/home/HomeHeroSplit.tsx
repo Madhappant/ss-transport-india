@@ -75,12 +75,13 @@ export function HomeHeroSplit() {
           style={prefersReduced ? undefined : { x: leftSpringX, y: leftSpringY }}
           className="relative z-10 w-full aspect-[4/3] max-w-[610px] mx-auto my-2 lg:my-auto cursor-crosshair"
         >
-          {/* Base Master Hero Truck Render */}
+          {/* Base Master Hero Truck Render (Primary LCP image) */}
           <Image
-            src="/images/studio/ss-hero-master-dark.jpg"
-            alt="SS Transport BharatBenz white cab and oxide-red closed container truck in studio"
+            src="/images/studio/ss-hero-master-dark.webp"
+            alt="S S Transport BharatBenz white cab and oxide-red closed container truck operating from Mettur Dam, Salem"
             fill
             priority
+            fetchPriority="high"
             loading="eager"
             decoding="sync"
             className="object-contain object-center select-none pointer-events-none"
@@ -99,12 +100,11 @@ export function HomeHeroSplit() {
             }}
           >
             <Image
-              src="/images/studio/ss-hero-master-xray.jpg"
+              src="/images/studio/ss-hero-master-xray.webp"
               alt=""
               fill
-              priority
               loading="eager"
-              decoding="sync"
+              decoding="async"
               className="object-contain object-center select-none"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
@@ -142,8 +142,11 @@ export function HomeHeroSplit() {
               <p className="hero-subtitle-expand font-mono-tech text-xs uppercase tracking-[0.14em] text-[#F5B727] mb-1.5">
                 BHARATBENZ FLEET &bull; EST. {BRAND.establishedYear}
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white">
-                Book Fleet
+              <h1 className="font-display text-3xl sm:text-4xl xl:text-[46px] font-semibold tracking-tight leading-[1.06] text-white">
+                All-India FTL &amp; Container Transport
+                <span className="block text-xl sm:text-2xl xl:text-[24px] font-medium text-[#F5B727] mt-1">
+                  from Mettur Dam, Salem
+                </span>
               </h1>
             </div>
             <NeswButton href="/services" variant="accent" size="lg" iconMode="arrow">
@@ -187,12 +190,11 @@ export function HomeHeroSplit() {
         >
           {/* Base Studio Cargo Render */}
           <Image
-            src="/images/studio/ss-hero-light-cargo.jpg"
-            alt="Industrial steel flanged components, crates, and pallets strapped with amber and orange belts"
+            src="/images/studio/ss-hero-light-cargo.webp"
+            alt="Industrial steel flanged components, crates, and pallets strapped with amber and orange ratchet belts"
             fill
-            priority
             loading="eager"
-            decoding="sync"
+            decoding="async"
             className="object-contain object-center select-none pointer-events-none"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
@@ -209,12 +211,11 @@ export function HomeHeroSplit() {
             }}
           >
             <Image
-              src="/images/studio/ss-hero-light-cargo-xray.jpg"
+              src="/images/studio/ss-hero-light-cargo-xray.webp"
               alt=""
               fill
-              priority
               loading="eager"
-              decoding="sync"
+              decoding="async"
               className="object-contain object-center select-none"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />

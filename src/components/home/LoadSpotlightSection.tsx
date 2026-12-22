@@ -15,7 +15,7 @@ const LOAD_ANGLES = [
     code: "ANGLE 01",
     caption:
       "Actual BharatBenz multi-axle flatbed prime mover (TN 93 K 0011) hauling heavy industrial steel pressure vessel & rectangular duct fabrication.",
-    image: "/images/loads/load1-flatbed-side.jpg",
+    image: "/images/loads/load1-flatbed-side.webp",
     alt: "S S Transport BharatBenz flatbed trailer carrying steel pressure vessel and industrial duct",
   },
   {
@@ -24,7 +24,7 @@ const LOAD_ANGLES = [
     code: "ANGLE 02",
     caption:
       "Dual flanged cylindrical pressure vessel and structural hopper lashed with heavy-duty orange and amber ratchet straps for long-haul safety.",
-    image: "/images/loads/load1-vessel-front.jpg",
+    image: "/images/loads/load1-vessel-front.webp",
     alt: "Close-up of industrial steel pressure vessel strapped securely onto flatbed trailer",
   },
   {
@@ -33,7 +33,7 @@ const LOAD_ANGLES = [
     code: "ANGLE 03",
     caption:
       "Rear inspection view confirming balanced deck loading, steel mounting clearance, and secure anchor tension prior to highway dispatch.",
-    image: "/images/loads/load1-vessel-rear.jpg",
+    image: "/images/loads/load1-vessel-rear.webp",
     alt: "Rear view of heavy steel vessel secured on S S Transport flatbed deck",
   },
 ];
@@ -134,8 +134,7 @@ export function LoadSpotlightSection() {
                     alt={angle.alt}
                     fill
                     loading="eager"
-                    decoding="sync"
-                    priority={idx === 0}
+                    decoding="async"
                     className="object-cover object-center"
                     sizes="(max-width: 1024px) 100vw, 66vw"
                   />

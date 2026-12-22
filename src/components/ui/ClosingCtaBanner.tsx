@@ -23,7 +23,7 @@ export function ClosingCtaBanner({
     <section className="px-4 sm:px-6 lg:px-8 pb-10 bg-[#0F151C] pt-16">
       <div className="max-w-[1360px] mx-auto relative rounded-2xl overflow-hidden bg-[#151E22] border border-white/10 min-h-[390px] sm:min-h-[460px] flex items-center">
         <Image
-          src="/images/studio/ss-highway-corridor.jpg"
+          src="/images/studio/ss-highway-corridor.webp"
           alt="SS Transport BharatBenz container truck moving on Indian expressway at dusk"
           fill
           className="object-cover object-right opacity-90"

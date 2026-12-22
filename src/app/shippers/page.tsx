@@ -7,14 +7,17 @@ import { NeswButton } from "@/components/ui/NeswButton";
 import { AccordionList } from "@/components/ui/AccordionList";
 import { CategoryExplorer } from "@/components/ui/CategoryExplorer";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SHIPPER_PILLARS, SHIPPER_FAQS } from "@/data/fleet-and-services";
 import { BRAND } from "@/data/brand";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "For Shippers & Corporate Clients",
+export const metadata: Metadata = buildMetadata({
+  title: "For Shippers & Corporate Freight Clients",
   description:
-    "Partner directly with S S Transport for Pan-India industrial freight. Aadhaar verified, GST registered (33FMQPS2722N1ZE), 4.2/5.0 rated across 82 ratings.",
-};
+    "Partner directly with S S Transport for Pan-India industrial freight from Mettur Dam & Salem. GST registered (33FMQPS2722N1ZE) and Aadhaar verified.",
+  path: "/shippers",
+});
 
 export default function ShippersPage() {
   return (
@@ -23,6 +26,7 @@ export default function ShippersPage() {
       <section className="bg-[#F5F5F5] text-[#141414] pt-32 pb-20 sm:pb-28 border-b border-[#141414]/10">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
+            <Breadcrumbs items={[{ name: "For Shippers", path: "/shippers" }]} />
             <div className="flex flex-wrap gap-2">
               <BevelBadge variant="accent">FOR SHIPPERS &amp; FACTORIES</BevelBadge>
               <BevelBadge variant="outline-light">GSTIN {BRAND.gstin}</BevelBadge>
@@ -48,7 +52,7 @@ export default function ShippersPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#141414]/15 bg-[#F6F6F4] shadow-xl">
               <Image
-                src="/images/studio/ss-hero-light-cargo.jpg"
+                src="/images/studio/ss-hero-light-cargo.webp"
                 alt="Industrial steel flanged components, crates, and pallets secured with amber and orange straps"
                 fill
                 priority
@@ -94,11 +98,7 @@ export default function ShippersPage() {
                 <MapPin className="w-5 h-5 text-[#E44620] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-white">Principal Place of Business</p>
-                  <p>
-                    {BRAND.address.line1}, {BRAND.address.landmark},{" "}
-                    {BRAND.address.locality}, {BRAND.address.district},{" "}
-                    {BRAND.address.state} - {BRAND.address.pinCode}
-                  </p>
+                  <p>{BRAND.address.canonical}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">

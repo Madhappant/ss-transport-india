@@ -5,14 +5,18 @@ import { Phone, Mail, MapPin, ArrowUpRight, Check } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { AccordionList } from "@/components/ui/AccordionList";
 import { QuoteWizardForm } from "@/components/contact/QuoteWizardForm";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { BRAND } from "@/data/brand";
 import { VENDOR_FAQS } from "@/data/fleet-and-services";
+import { buildMetadata, buildOrganizationJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Freight Quote",
+export const metadata: Metadata = buildMetadata({
+  title: "Contact & Direct Freight Quote — Mettur",
   description:
-    "Request a direct Full Truckload or Closed Container quote from S S Transport, Mettur Dam, Salem. Call +91 90873 34116 or +91 90426 49233.",
-};
+    "Request a direct Full Truckload or closed container quote from S S Transport, Mettur Dam, Salem. Call or WhatsApp +91 90873 34116 or +91 90426 49233.",
+  path: "/contact",
+});
 
 const WHO_WE_WORK_WITH = [
   "Industrial & Silicon / Ferro-Alloy Plants (Mettur & Salem Belt)",
@@ -27,9 +31,11 @@ export default function ContactPage() {
   return (
     <>
       {/* Header & 4 Quick-Contact Cards (All properly wired, fixing Registix's broken portal link!) */}
+      <JsonLd data={buildOrganizationJsonLd()} />
       <section className="bg-[#141414] text-white pt-32 pb-16 sm:pb-20">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
           <div className="space-y-4">
+            <Breadcrumbs dark items={[{ name: "Contact", path: "/contact" }]} />
             <BevelBadge variant="accent">LET&apos;S WORK</BevelBadge>
             <h1 className="font-display text-4xl sm:text-6xl font-semibold">
               Direct dispatch. Faster quotes.
@@ -139,7 +145,9 @@ export default function ContactPage() {
 
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-5">
-              <BevelBadge variant="outline-light">WHAT HAPPENS NEXT</BevelBadge>
+              <h2 className="font-display text-2xl font-semibold text-[#141414]">
+                What Happens Next
+              </h2>
               <div className="space-y-4">
                 {[
                   {
@@ -177,7 +185,7 @@ export default function ContactPage() {
             </div>
 
             <div className="bg-[#141414] text-white rounded-2xl p-7 space-y-4">
-              <h3 className="font-display text-2xl font-semibold">Who We Work With</h3>
+              <h2 className="font-display text-2xl font-semibold">Who We Work With</h2>
               <ul className="space-y-3">
                 {WHO_WE_WORK_WITH.map((clientType) => (
                   <li key={clientType} className="flex items-start gap-3 text-sm text-[#D4D0CD]">
@@ -202,9 +210,11 @@ export default function ContactPage() {
               Mettur Dam &amp; Salem Hub
             </h2>
             <p className="text-sm text-[#4D4744] leading-relaxed">
-              {BRAND.address.cardFormat}
+              {BRAND.address.canonical}
               <br />
-              Landmark: {BRAND.address.landmark}
+              <span className="text-xs text-[#665F5B]">
+                Visiting Card Ref: {BRAND.address.cardFormat}
+              </span>
             </p>
             <div className="rounded-xl overflow-hidden border border-[#141414]/15 aspect-[16/11]">
               <iframe

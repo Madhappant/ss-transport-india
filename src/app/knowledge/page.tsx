@@ -4,19 +4,23 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { KNOWLEDGE_ARTICLES, KNOWLEDGE_CATEGORIES } from "@/data/knowledge";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Logistics & Freight Knowledge Base",
+export const metadata: Metadata = buildMetadata({
+  title: "Logistics & Road Freight Guides",
   description:
     "Operator guides on Full Truckload (FTL), closed container vs open lorry selection, Mettur/Salem dispatch, GST billing, and E-Way Bill rules across India.",
-};
+  path: "/knowledge",
+});
 
 export default function KnowledgePage() {
   return (
     <>
       <section className="bg-[#141414] text-white pt-32 pb-16 sm:pb-24">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-5">
+          <Breadcrumbs dark items={[{ name: "Knowledge Base", path: "/knowledge" }]} />
           <BevelBadge variant="accent">LOGISTICS LIBRARY</BevelBadge>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold max-w-4xl leading-[1.06]">
             How Pan-India Road Freight Works

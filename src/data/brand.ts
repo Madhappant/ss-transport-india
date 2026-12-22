@@ -31,12 +31,16 @@ export const BRAND = {
   email: "sstransport2018@gmail.com",
   address: {
     line1: "3/3/26, Ramesh Metal Main Road, Bhavani Road",
-    landmark: "Near Vinayaga Auto Works & Opp. Silicon",
+    landmark: "Near Vinayaga Auto Works",
+    secondaryLandmark: "Opp. Silicon (Visiting Card Reference)",
     locality: "Raman Nagar, Veerakkalpudur, Mettur Taluk",
     city: "Mettur Dam",
     district: "Salem",
     state: "Tamil Nadu",
     pinCode: "636404",
+    /** Canonical GST-aligned NAP string used site-wide for Local SEO consistency */
+    canonical:
+      "3/3/26, Ramesh Metal Main Road, Bhavani Road (Near Vinayaga Auto Works), Raman Nagar, Veerakkalpudur, Mettur Dam, Salem, Tamil Nadu - 636404",
     cardFormat:
       "3/3-26, Salem Main Road, Silicon (Opp), Mettur Dam - 636404, Salem (Dt), Tamil Nadu",
     mapsUrl:
@@ -44,6 +48,8 @@ export const BRAND = {
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=Veerakkalpudur,%20Mettur,%20Salem,%20Tamil%20Nadu%20636404&t=&z=13&ie=UTF8&iwloc=&output=embed",
   },
+  /** [VERIFY] Add live GBP, Instagram, YouTube, IndiaMART, Justdial URLs & exact office hours */
+  openingHoursNote: "[VERIFY: dispatch hours]",
 } as const;
 
 export function buildWhatsAppUrl(message?: string): string {

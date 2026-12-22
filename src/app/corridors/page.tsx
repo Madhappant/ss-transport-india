@@ -5,14 +5,17 @@ import { MapPin, Clock, Truck } from "lucide-react";
 import { BevelBadge } from "@/components/ui/BevelBadge";
 import { NeswButton } from "@/components/ui/NeswButton";
 import { ClosingCtaBanner } from "@/components/ui/ClosingCtaBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PanIndiaRouteMap } from "@/components/home/PanIndiaRouteMap";
 import { CORRIDOR_LANES } from "@/data/fleet-and-services";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pan-India Freight Corridors",
+export const metadata: Metadata = buildMetadata({
+  title: "Pan-India Freight Corridors from Salem",
   description:
-    "Explore S S Transport's All-India logistics corridors linking Mettur Dam & Salem with Chennai, Bengaluru, Hyderabad, Mumbai, Pune, Gujarat, Delhi NCR, and Kolkata.",
-};
+    "Explore All-India freight corridors linking Mettur Dam & Salem with Chennai, Bengaluru, Hyderabad, Mumbai, Pune, Gujarat, Delhi NCR, and Kolkata.",
+  path: "/corridors",
+});
 
 export default function CorridorsPage() {
   return (
@@ -20,7 +23,7 @@ export default function CorridorsPage() {
       {/* Hero (mirrors Registix /partnerships) */}
       <section className="relative bg-[#000000] text-white pt-32 pb-20 sm:pb-28 overflow-hidden">
         <Image
-          src="/images/studio/ss-highway-corridor.jpg"
+          src="/images/studio/ss-highway-corridor.webp"
           alt="SS Transport BharatBenz container truck on Pan-India expressway at dusk"
           fill
           priority
@@ -30,6 +33,7 @@ export default function CorridorsPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-[#000000]" />
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-6">
+          <Breadcrumbs dark items={[{ name: "Corridors", path: "/corridors" }]} />
           <div className="flex flex-wrap gap-2">
             <BevelBadge variant="accent">ALL OVER INDIA COVERAGE</BevelBadge>
             <BevelBadge variant="outline-dark">SALEM &amp; METTUR HUB</BevelBadge>

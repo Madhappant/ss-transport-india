@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/ui/SiteChrome";
 import { BRAND } from "@/data/brand";
+import { absoluteAssetUrl, DEFAULT_OG_IMAGE, getSiteUrl } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -25,23 +26,55 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0E0E10",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(`${getSiteUrl()}/`),
   title: {
-    default: "S S Transport | All-India FTL & Closed Container Transport — Mettur Dam, Salem",
+    default: "S S Transport | All-India FTL & Container Fleet — Salem",
     template: "%s | S S Transport",
   },
   description:
-    "S S Transport (Prop: Satheesh Kumar A) — GST-registered (33FMQPS2722N1ZE) & Aadhaar-verified Pan-India Full Truckload, Closed Container (BharatBenz), and Heavy Open-Body Lorry (Ashok Leyland) transport operating from Veerakkalpudur, Mettur Dam, Salem since 2018. 1,072+ loads completed.",
-  keywords: [
-    "S S Transport",
-    "Mettur Dam transport",
-    "Salem lorry service",
-    "All India container transport",
-    "Veerakkalpudur goods transport",
-    "Full truckload Tamil Nadu",
-    "BharatBenz container hire Salem",
-    "Ashok Leyland lorry booking Mettur",
-  ],
+    "Direct GST-registered Pan-India FTL, BharatBenz closed container & Ashok Leyland heavy lorry transport from Mettur Dam, Salem since 2018. Call +91 90873 34116.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: BRAND.name,
+    title: "S S Transport | All-India FTL & Container Fleet — Salem",
+    description:
+      "Direct GST-registered Pan-India FTL, BharatBenz closed container & Ashok Leyland heavy lorry transport from Mettur Dam, Salem since 2018.",
+    url: `${getSiteUrl()}/`,
+    images: [
+      {
+        url: absoluteAssetUrl(DEFAULT_OG_IMAGE),
+        width: 1200,
+        height: 630,
+        alt: "S S Transport BharatBenz closed container and flatbed fleet operating across India",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "S S Transport | All-India FTL & Container Fleet — Salem",
+    description:
+      "GST-registered Pan-India FTL, closed container & heavy lorry transport from Mettur Dam, Salem since 2018.",
+    images: [absoluteAssetUrl(DEFAULT_OG_IMAGE)],
+  },
 };
 
 export default function RootLayout({
@@ -49,50 +82,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: BRAND.name,
-    description:
-      "Pan-India Full Truckload, Closed Container, and Heavy Open-Body Road Transport from Mettur Dam, Salem, Tamil Nadu.",
-    telephone: BRAND.phones[0].raw,
-    email: BRAND.email,
-    taxID: BRAND.gstin,
-    foundingDate: String(BRAND.establishedYear),
-    founder: {
-      "@type": "Person",
-      name: BRAND.proprietor,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "3/3/26, Ramesh Metal Main Road, Bhavani Road, Veerakkalpudur",
-      addressLocality: "Mettur Dam",
-      addressRegion: "Tamil Nadu",
-      postalCode: "636404",
-      addressCountry: "IN",
-    },
-    areaServed: "IN",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(BRAND.ratingScore),
-      ratingCount: String(BRAND.ratingCount),
-      bestRating: "5",
-      worstRating: "1",
-    },
-  };
-
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <head>
-        <meta name="theme-color" content="#141414" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="min-h-full flex flex-col">
         <SiteChrome>{children}</SiteChrome>
       </body>

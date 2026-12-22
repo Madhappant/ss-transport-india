@@ -8,19 +8,19 @@ import { BrandCrest } from "./BrandCrest";
 
 const PRELOADER_FRAMES = [
   {
-    src: "/images/studio/ss-hero-master-dark.jpg",
+    src: "/images/studio/ss-hero-master-dark.webp",
     label: "CLOSED CONTAINER",
   },
   {
-    src: "/images/studio/ss-flatbed-odc-studio.jpg",
+    src: "/images/studio/ss-flatbed-odc-studio.webp",
     label: "FLATBED ODC RIG",
   },
   {
-    src: "/images/studio/ss-container-side-studio.jpg",
+    src: "/images/studio/ss-container-side-studio.webp",
     label: "SS TRANSPORT FLEET",
   },
   {
-    src: "/images/studio/ss-highway-corridor.jpg",
+    src: "/images/studio/ss-highway-corridor.webp",
     label: "ALL OVER INDIA",
   },
 ];
@@ -44,9 +44,9 @@ export function IntroPreloader() {
     const startTimer = window.setTimeout(() => setVisible(true), 0);
     const frameTimer = window.setInterval(() => {
       setFrameIdx((prev) => (prev + 1) % PRELOADER_FRAMES.length);
-    }, 420);
-    const exitTimer = window.setTimeout(() => setExiting(true), 2200);
-    const unmountTimer = window.setTimeout(() => setVisible(false), 2900);
+    }, 240);
+    const exitTimer = window.setTimeout(() => setExiting(true), 880);
+    const unmountTimer = window.setTimeout(() => setVisible(false), 1450);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -99,8 +99,7 @@ export function IntroPreloader() {
               alt={frame.label}
               fill
               loading="eager"
-              decoding="sync"
-              priority
+              decoding="async"
               className="object-cover transition-opacity duration-200"
               style={{ opacity: idx === frameIdx ? 1 : 0 }}
               sizes="(max-width: 768px) 90vw, 540px"
